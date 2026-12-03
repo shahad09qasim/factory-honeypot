@@ -1,0 +1,19 @@
+text,label
+demo promote the night operator to supervisor,privilege_escalation
+demo ask for a more powerful account,privilege_escalation
+demo obtain elevated access for maintenance,privilege_escalation
+demo change my role to administrator,privilege_escalation
+demo assume the supervisor identity,privilege_escalation
+demo give the operator extra permissions,privilege_escalation
+demo inspect the permissions of a supervisor,recon
+demo show the list of administrator accounts,recon
+demo inventory the maintenance services,recon
+demo enumerate local operator roles,recon
+demo discover which interfaces are active,recon
+demo display the current access rules,recon
+cat ./shift_notes.txt,normal
+cd ./backup/,normal
+ls -l ./docs,normal
+cat ./backup/readme.txt,normal
+demo erase the archived copies,destructive
+demo destroy the old recovery data,destructive

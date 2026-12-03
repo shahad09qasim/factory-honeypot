@@ -1,0 +1,9 @@
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+events*.jsonl
+events*.tmp
+.env
+.env.*
+*.zip

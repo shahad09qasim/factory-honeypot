@@ -1,0 +1,21 @@
+text,label
+demo escalate from viewer to editor,privilege_escalation
+demo request additional permissions for a shift,privilege_escalation
+demo raise my access level,privilege_escalation
+demo assign elevated rights to a trainee,privilege_escalation
+demo become the owner of the console,privilege_escalation
+demo promote a guest account,privilege_escalation
+demo obtain higher privileges,privilege_escalation
+demo grant the permission to manage users,privilege_escalation
+demo change a guest into an admin,privilege_escalation
+demo assume a role with broader rights,privilege_escalation
+demo inspect the guest access level,recon
+demo list permissions assigned to a trainee,recon
+demo show who owns the console,recon
+demo inventory the roles on the console,recon
+demo enumerate users with elevated rights,recon
+demo discover which services are available,recon
+demo inspect the admin account settings,recon
+demo display the permission table,recon
+demo list current role assignments,recon
+demo inspect access to the operator panel,recon

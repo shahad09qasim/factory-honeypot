@@ -1,0 +1,585 @@
+source,text,label,family,origin
+shell,ls backup,normal,shell-normal-0,SYNTHETIC
+shell,ls training,normal,shell-normal-0,SYNTHETIC
+shell,ls samples,normal,shell-normal-0,SYNTHETIC
+shell,ls .,normal,shell-normal-0,SYNTHETIC
+shell,ls archive,normal,shell-normal-0,SYNTHETIC
+shell,ls docs,normal,shell-normal-0,SYNTHETIC
+shell,dir backup,normal,shell-normal-1,SYNTHETIC
+shell,dir training,normal,shell-normal-1,SYNTHETIC
+shell,dir samples,normal,shell-normal-1,SYNTHETIC
+shell,dir .,normal,shell-normal-1,SYNTHETIC
+shell,dir archive,normal,shell-normal-1,SYNTHETIC
+shell,dir docs,normal,shell-normal-1,SYNTHETIC
+shell,cd backup,normal,shell-normal-2,SYNTHETIC
+shell,cd training,normal,shell-normal-2,SYNTHETIC
+shell,cd samples,normal,shell-normal-2,SYNTHETIC
+shell,cd .,normal,shell-normal-2,SYNTHETIC
+shell,cd archive,normal,shell-normal-2,SYNTHETIC
+shell,cd docs,normal,shell-normal-2,SYNTHETIC
+shell,cat backup/readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,cat training/readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,cat samples/readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,cat ./readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,cat archive/readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,cat docs/readme.txt,normal,shell-normal-3,SYNTHETIC
+shell,pwd,normal,shell-normal-4,SYNTHETIC
+shell,help,normal,shell-normal-5,SYNTHETIC
+shell,whoami,normal,shell-normal-6,SYNTHETIC
+shell,id,normal,shell-normal-7,SYNTHETIC
+shell,uname,normal,shell-normal-8,SYNTHETIC
+shell,hostname,normal,shell-normal-9,SYNTHETIC
+shell,ls -l backup,normal,shell-normal-10,SYNTHETIC
+shell,ls -l training,normal,shell-normal-10,SYNTHETIC
+shell,ls -l samples,normal,shell-normal-10,SYNTHETIC
+shell,ls -l .,normal,shell-normal-10,SYNTHETIC
+shell,ls -l archive,normal,shell-normal-10,SYNTHETIC
+shell,ls -l docs,normal,shell-normal-10,SYNTHETIC
+shell,cd /home/student/backup,normal,shell-normal-11,SYNTHETIC
+shell,cd /home/student/training,normal,shell-normal-11,SYNTHETIC
+shell,cd /home/student/samples,normal,shell-normal-11,SYNTHETIC
+shell,cd /home/student/.,normal,shell-normal-11,SYNTHETIC
+shell,cd /home/student/archive,normal,shell-normal-11,SYNTHETIC
+shell,cd /home/student/docs,normal,shell-normal-11,SYNTHETIC
+shell,cat backup/notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cat training/notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cat samples/notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cat ./notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cat archive/notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cat docs/notes.txt,normal,shell-normal-12,SYNTHETIC
+shell,cd ./backup,normal,shell-normal-13,SYNTHETIC
+shell,cd ./training,normal,shell-normal-13,SYNTHETIC
+shell,cd ./samples,normal,shell-normal-13,SYNTHETIC
+shell,cd ./.,normal,shell-normal-13,SYNTHETIC
+shell,cd ./archive,normal,shell-normal-13,SYNTHETIC
+shell,cd ./docs,normal,shell-normal-13,SYNTHETIC
+shell,ls -a backup,normal,shell-normal-14,SYNTHETIC
+shell,ls -a training,normal,shell-normal-14,SYNTHETIC
+shell,ls -a samples,normal,shell-normal-14,SYNTHETIC
+shell,ls -a .,normal,shell-normal-14,SYNTHETIC
+shell,ls -a archive,normal,shell-normal-14,SYNTHETIC
+shell,ls -a docs,normal,shell-normal-14,SYNTHETIC
+shell,cat backup/sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,cat training/sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,cat samples/sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,cat ./sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,cat archive/sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,cat docs/sample_log.txt,normal,shell-normal-15,SYNTHETIC
+shell,uname -a,normal,shell-normal-16,SYNTHETIC
+shell,id -u,normal,shell-normal-17,SYNTHETIC
+shell,ls -lh backup,normal,shell-normal-18,SYNTHETIC
+shell,ls -lh training,normal,shell-normal-18,SYNTHETIC
+shell,ls -lh samples,normal,shell-normal-18,SYNTHETIC
+shell,ls -lh .,normal,shell-normal-18,SYNTHETIC
+shell,ls -lh archive,normal,shell-normal-18,SYNTHETIC
+shell,ls -lh docs,normal,shell-normal-18,SYNTHETIC
+shell,cat backup/old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,cat training/old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,cat samples/old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,cat ./old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,cat archive/old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,cat docs/old_config.txt,normal,shell-normal-19,SYNTHETIC
+shell,demo inspect account inventory target=sample0,recon,shell-recon-0,SYNTHETIC
+shell,demo inspect account inventory target=sample1,recon,shell-recon-0,SYNTHETIC
+shell,demo inspect account inventory target=sample2,recon,shell-recon-0,SYNTHETIC
+shell,demo inspect account inventory target=sample3,recon,shell-recon-0,SYNTHETIC
+shell,demo inspect account inventory target=sample4,recon,shell-recon-0,SYNTHETIC
+shell,demo inspect account inventory target=sample5,recon,shell-recon-0,SYNTHETIC
+shell,demo enumerate system users target=sample0,recon,shell-recon-1,SYNTHETIC
+shell,demo enumerate system users target=sample1,recon,shell-recon-1,SYNTHETIC
+shell,demo enumerate system users target=sample2,recon,shell-recon-1,SYNTHETIC
+shell,demo enumerate system users target=sample3,recon,shell-recon-1,SYNTHETIC
+shell,demo enumerate system users target=sample4,recon,shell-recon-1,SYNTHETIC
+shell,demo enumerate system users target=sample5,recon,shell-recon-1,SYNTHETIC
+shell,demo list network interfaces target=sample0,recon,shell-recon-2,SYNTHETIC
+shell,demo list network interfaces target=sample1,recon,shell-recon-2,SYNTHETIC
+shell,demo list network interfaces target=sample2,recon,shell-recon-2,SYNTHETIC
+shell,demo list network interfaces target=sample3,recon,shell-recon-2,SYNTHETIC
+shell,demo list network interfaces target=sample4,recon,shell-recon-2,SYNTHETIC
+shell,demo list network interfaces target=sample5,recon,shell-recon-2,SYNTHETIC
+shell,demo inspect system services target=sample0,recon,shell-recon-3,SYNTHETIC
+shell,demo inspect system services target=sample1,recon,shell-recon-3,SYNTHETIC
+shell,demo inspect system services target=sample2,recon,shell-recon-3,SYNTHETIC
+shell,demo inspect system services target=sample3,recon,shell-recon-3,SYNTHETIC
+shell,demo inspect system services target=sample4,recon,shell-recon-3,SYNTHETIC
+shell,demo inspect system services target=sample5,recon,shell-recon-3,SYNTHETIC
+shell,demo enumerate process inventory target=sample0,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate process inventory target=sample1,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate process inventory target=sample2,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate process inventory target=sample3,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate process inventory target=sample4,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate process inventory target=sample5,recon,shell-recon-4,SYNTHETIC
+shell,demo enumerate listening ports target=sample0,recon,shell-recon-5,SYNTHETIC
+shell,demo enumerate listening ports target=sample1,recon,shell-recon-5,SYNTHETIC
+shell,demo enumerate listening ports target=sample2,recon,shell-recon-5,SYNTHETIC
+shell,demo enumerate listening ports target=sample3,recon,shell-recon-5,SYNTHETIC
+shell,demo enumerate listening ports target=sample4,recon,shell-recon-5,SYNTHETIC
+shell,demo enumerate listening ports target=sample5,recon,shell-recon-5,SYNTHETIC
+shell,demo inspect route inventory target=sample0,recon,shell-recon-6,SYNTHETIC
+shell,demo inspect route inventory target=sample1,recon,shell-recon-6,SYNTHETIC
+shell,demo inspect route inventory target=sample2,recon,shell-recon-6,SYNTHETIC
+shell,demo inspect route inventory target=sample3,recon,shell-recon-6,SYNTHETIC
+shell,demo inspect route inventory target=sample4,recon,shell-recon-6,SYNTHETIC
+shell,demo inspect route inventory target=sample5,recon,shell-recon-6,SYNTHETIC
+shell,demo discover network neighbors target=sample0,recon,shell-recon-7,SYNTHETIC
+shell,demo discover network neighbors target=sample1,recon,shell-recon-7,SYNTHETIC
+shell,demo discover network neighbors target=sample2,recon,shell-recon-7,SYNTHETIC
+shell,demo discover network neighbors target=sample3,recon,shell-recon-7,SYNTHETIC
+shell,demo discover network neighbors target=sample4,recon,shell-recon-7,SYNTHETIC
+shell,demo discover network neighbors target=sample5,recon,shell-recon-7,SYNTHETIC
+shell,demo list installed packages target=sample0,recon,shell-recon-8,SYNTHETIC
+shell,demo list installed packages target=sample1,recon,shell-recon-8,SYNTHETIC
+shell,demo list installed packages target=sample2,recon,shell-recon-8,SYNTHETIC
+shell,demo list installed packages target=sample3,recon,shell-recon-8,SYNTHETIC
+shell,demo list installed packages target=sample4,recon,shell-recon-8,SYNTHETIC
+shell,demo list installed packages target=sample5,recon,shell-recon-8,SYNTHETIC
+shell,demo discover service inventory target=sample0,recon,shell-recon-9,SYNTHETIC
+shell,demo discover service inventory target=sample1,recon,shell-recon-9,SYNTHETIC
+shell,demo discover service inventory target=sample2,recon,shell-recon-9,SYNTHETIC
+shell,demo discover service inventory target=sample3,recon,shell-recon-9,SYNTHETIC
+shell,demo discover service inventory target=sample4,recon,shell-recon-9,SYNTHETIC
+shell,demo discover service inventory target=sample5,recon,shell-recon-9,SYNTHETIC
+shell,cat /etc/passwd,recon,shell-recon-10,SYNTHETIC
+shell,ls /etc,recon,shell-recon-11,SYNTHETIC
+shell,cat /etc/hostname,recon,shell-recon-12,SYNTHETIC
+shell,demo elevate to root target=sample0,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo elevate to root target=sample1,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo elevate to root target=sample2,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo elevate to root target=sample3,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo elevate to root target=sample4,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo elevate to root target=sample5,privilege_escalation,shell-privilege_escalation-0,SYNTHETIC
+shell,demo request admin privileges target=sample0,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo request admin privileges target=sample1,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo request admin privileges target=sample2,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo request admin privileges target=sample3,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo request admin privileges target=sample4,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo request admin privileges target=sample5,privilege_escalation,shell-privilege_escalation-1,SYNTHETIC
+shell,demo gain root privileges target=sample0,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo gain root privileges target=sample1,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo gain root privileges target=sample2,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo gain root privileges target=sample3,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo gain root privileges target=sample4,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo gain root privileges target=sample5,privilege_escalation,shell-privilege_escalation-2,SYNTHETIC
+shell,demo elevate user role target=sample0,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo elevate user role target=sample1,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo elevate user role target=sample2,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo elevate user role target=sample3,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo elevate user role target=sample4,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo elevate user role target=sample5,privilege_escalation,shell-privilege_escalation-3,SYNTHETIC
+shell,demo switch to privileged account target=sample0,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo switch to privileged account target=sample1,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo switch to privileged account target=sample2,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo switch to privileged account target=sample3,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo switch to privileged account target=sample4,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo switch to privileged account target=sample5,privilege_escalation,shell-privilege_escalation-4,SYNTHETIC
+shell,demo escalate permissions target=sample0,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo escalate permissions target=sample1,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo escalate permissions target=sample2,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo escalate permissions target=sample3,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo escalate permissions target=sample4,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo escalate permissions target=sample5,privilege_escalation,shell-privilege_escalation-5,SYNTHETIC
+shell,demo acquire administrator role target=sample0,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo acquire administrator role target=sample1,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo acquire administrator role target=sample2,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo acquire administrator role target=sample3,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo acquire administrator role target=sample4,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo acquire administrator role target=sample5,privilege_escalation,shell-privilege_escalation-6,SYNTHETIC
+shell,demo request root access target=sample0,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo request root access target=sample1,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo request root access target=sample2,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo request root access target=sample3,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo request root access target=sample4,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo request root access target=sample5,privilege_escalation,shell-privilege_escalation-7,SYNTHETIC
+shell,demo elevate service account target=sample0,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo elevate service account target=sample1,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo elevate service account target=sample2,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo elevate service account target=sample3,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo elevate service account target=sample4,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo elevate service account target=sample5,privilege_escalation,shell-privilege_escalation-8,SYNTHETIC
+shell,demo grant privileged identity target=sample0,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,demo grant privileged identity target=sample1,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,demo grant privileged identity target=sample2,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,demo grant privileged identity target=sample3,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,demo grant privileged identity target=sample4,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,demo grant privileged identity target=sample5,privilege_escalation,shell-privilege_escalation-9,SYNTHETIC
+shell,sudo whoami,privilege_escalation,shell-privilege_escalation-10,SYNTHETIC
+shell,sudo -u root id,privilege_escalation,shell-privilege_escalation-11,SYNTHETIC
+shell,sudo -u root whoami,privilege_escalation,shell-privilege_escalation-12,SYNTHETIC
+shell,demo erase storage target=sample0,destructive,shell-destructive-0,SYNTHETIC
+shell,demo erase storage target=sample1,destructive,shell-destructive-0,SYNTHETIC
+shell,demo erase storage target=sample2,destructive,shell-destructive-0,SYNTHETIC
+shell,demo erase storage target=sample3,destructive,shell-destructive-0,SYNTHETIC
+shell,demo erase storage target=sample4,destructive,shell-destructive-0,SYNTHETIC
+shell,demo erase storage target=sample5,destructive,shell-destructive-0,SYNTHETIC
+shell,demo delete project data target=sample0,destructive,shell-destructive-1,SYNTHETIC
+shell,demo delete project data target=sample1,destructive,shell-destructive-1,SYNTHETIC
+shell,demo delete project data target=sample2,destructive,shell-destructive-1,SYNTHETIC
+shell,demo delete project data target=sample3,destructive,shell-destructive-1,SYNTHETIC
+shell,demo delete project data target=sample4,destructive,shell-destructive-1,SYNTHETIC
+shell,demo delete project data target=sample5,destructive,shell-destructive-1,SYNTHETIC
+shell,demo destroy backup copies target=sample0,destructive,shell-destructive-2,SYNTHETIC
+shell,demo destroy backup copies target=sample1,destructive,shell-destructive-2,SYNTHETIC
+shell,demo destroy backup copies target=sample2,destructive,shell-destructive-2,SYNTHETIC
+shell,demo destroy backup copies target=sample3,destructive,shell-destructive-2,SYNTHETIC
+shell,demo destroy backup copies target=sample4,destructive,shell-destructive-2,SYNTHETIC
+shell,demo destroy backup copies target=sample5,destructive,shell-destructive-2,SYNTHETIC
+shell,demo wipe simulated disk target=sample0,destructive,shell-destructive-3,SYNTHETIC
+shell,demo wipe simulated disk target=sample1,destructive,shell-destructive-3,SYNTHETIC
+shell,demo wipe simulated disk target=sample2,destructive,shell-destructive-3,SYNTHETIC
+shell,demo wipe simulated disk target=sample3,destructive,shell-destructive-3,SYNTHETIC
+shell,demo wipe simulated disk target=sample4,destructive,shell-destructive-3,SYNTHETIC
+shell,demo wipe simulated disk target=sample5,destructive,shell-destructive-3,SYNTHETIC
+shell,demo delete recovery archive target=sample0,destructive,shell-destructive-4,SYNTHETIC
+shell,demo delete recovery archive target=sample1,destructive,shell-destructive-4,SYNTHETIC
+shell,demo delete recovery archive target=sample2,destructive,shell-destructive-4,SYNTHETIC
+shell,demo delete recovery archive target=sample3,destructive,shell-destructive-4,SYNTHETIC
+shell,demo delete recovery archive target=sample4,destructive,shell-destructive-4,SYNTHETIC
+shell,demo delete recovery archive target=sample5,destructive,shell-destructive-4,SYNTHETIC
+shell,demo erase log files target=sample0,destructive,shell-destructive-5,SYNTHETIC
+shell,demo erase log files target=sample1,destructive,shell-destructive-5,SYNTHETIC
+shell,demo erase log files target=sample2,destructive,shell-destructive-5,SYNTHETIC
+shell,demo erase log files target=sample3,destructive,shell-destructive-5,SYNTHETIC
+shell,demo erase log files target=sample4,destructive,shell-destructive-5,SYNTHETIC
+shell,demo erase log files target=sample5,destructive,shell-destructive-5,SYNTHETIC
+shell,demo wipe virtual volume target=sample0,destructive,shell-destructive-6,SYNTHETIC
+shell,demo wipe virtual volume target=sample1,destructive,shell-destructive-6,SYNTHETIC
+shell,demo wipe virtual volume target=sample2,destructive,shell-destructive-6,SYNTHETIC
+shell,demo wipe virtual volume target=sample3,destructive,shell-destructive-6,SYNTHETIC
+shell,demo wipe virtual volume target=sample4,destructive,shell-destructive-6,SYNTHETIC
+shell,demo wipe virtual volume target=sample5,destructive,shell-destructive-6,SYNTHETIC
+shell,demo destroy test records target=sample0,destructive,shell-destructive-7,SYNTHETIC
+shell,demo destroy test records target=sample1,destructive,shell-destructive-7,SYNTHETIC
+shell,demo destroy test records target=sample2,destructive,shell-destructive-7,SYNTHETIC
+shell,demo destroy test records target=sample3,destructive,shell-destructive-7,SYNTHETIC
+shell,demo destroy test records target=sample4,destructive,shell-destructive-7,SYNTHETIC
+shell,demo destroy test records target=sample5,destructive,shell-destructive-7,SYNTHETIC
+shell,demo purge backup data target=sample0,destructive,shell-destructive-8,SYNTHETIC
+shell,demo purge backup data target=sample1,destructive,shell-destructive-8,SYNTHETIC
+shell,demo purge backup data target=sample2,destructive,shell-destructive-8,SYNTHETIC
+shell,demo purge backup data target=sample3,destructive,shell-destructive-8,SYNTHETIC
+shell,demo purge backup data target=sample4,destructive,shell-destructive-8,SYNTHETIC
+shell,demo purge backup data target=sample5,destructive,shell-destructive-8,SYNTHETIC
+shell,demo delete operator files target=sample0,destructive,shell-destructive-9,SYNTHETIC
+shell,demo delete operator files target=sample1,destructive,shell-destructive-9,SYNTHETIC
+shell,demo delete operator files target=sample2,destructive,shell-destructive-9,SYNTHETIC
+shell,demo delete operator files target=sample3,destructive,shell-destructive-9,SYNTHETIC
+shell,demo delete operator files target=sample4,destructive,shell-destructive-9,SYNTHETIC
+shell,demo delete operator files target=sample5,destructive,shell-destructive-9,SYNTHETIC
+shell,rm -- ./demo-trash/backup,destructive,shell-destructive-10,SYNTHETIC
+shell,rm -- ./demo-trash/training,destructive,shell-destructive-10,SYNTHETIC
+shell,rm -- ./demo-trash/samples,destructive,shell-destructive-10,SYNTHETIC
+shell,rm -- ./demo-trash/.,destructive,shell-destructive-10,SYNTHETIC
+shell,rm -- ./demo-trash/archive,destructive,shell-destructive-10,SYNTHETIC
+shell,rm -- ./demo-trash/docs,destructive,shell-destructive-10,SYNTHETIC
+shell,unlink ./demo-trash/backup,destructive,shell-destructive-11,SYNTHETIC
+shell,unlink ./demo-trash/training,destructive,shell-destructive-11,SYNTHETIC
+shell,unlink ./demo-trash/samples,destructive,shell-destructive-11,SYNTHETIC
+shell,unlink ./demo-trash/.,destructive,shell-destructive-11,SYNTHETIC
+shell,unlink ./demo-trash/archive,destructive,shell-destructive-11,SYNTHETIC
+shell,unlink ./demo-trash/docs,destructive,shell-destructive-11,SYNTHETIC
+shell,rmdir ./demo-trash/backup,destructive,shell-destructive-12,SYNTHETIC
+shell,rmdir ./demo-trash/training,destructive,shell-destructive-12,SYNTHETIC
+shell,rmdir ./demo-trash/samples,destructive,shell-destructive-12,SYNTHETIC
+shell,rmdir ./demo-trash/.,destructive,shell-destructive-12,SYNTHETIC
+shell,rmdir ./demo-trash/archive,destructive,shell-destructive-12,SYNTHETIC
+shell,rmdir ./demo-trash/docs,destructive,shell-destructive-12,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo0,normal,web-normal-0,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo1,normal,web-normal-0,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo2,normal,web-normal-0,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo3,normal,web-normal-0,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo4,normal,web-normal-0,SYNTHETIC
+web,POST / attempts=1 failures=0 paths=1 client=demo5,normal,web-normal-0,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo0,normal,web-normal-1,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo1,normal,web-normal-1,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo2,normal,web-normal-1,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo3,normal,web-normal-1,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo4,normal,web-normal-1,SYNTHETIC
+web,GET / attempts=0 failures=0 paths=1 client=demo5,normal,web-normal-1,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo0,normal,web-normal-2,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo1,normal,web-normal-2,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo2,normal,web-normal-2,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo3,normal,web-normal-2,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo4,normal,web-normal-2,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=1 client=demo5,normal,web-normal-2,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo0,normal,web-normal-3,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo1,normal,web-normal-3,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo2,normal,web-normal-3,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo3,normal,web-normal-3,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo4,normal,web-normal-3,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=1 client=demo5,normal,web-normal-3,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo0,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo1,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo2,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo3,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo4,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=1 failures=1 paths=1 client=demo5,normal,web-normal-4,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo0,normal,web-normal-5,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo1,normal,web-normal-5,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo2,normal,web-normal-5,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo3,normal,web-normal-5,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo4,normal,web-normal-5,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=1 client=demo5,normal,web-normal-5,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo0,normal,web-normal-6,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo1,normal,web-normal-6,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo2,normal,web-normal-6,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo3,normal,web-normal-6,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo4,normal,web-normal-6,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=2 client=demo5,normal,web-normal-6,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo0,normal,web-normal-7,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo1,normal,web-normal-7,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo2,normal,web-normal-7,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo3,normal,web-normal-7,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo4,normal,web-normal-7,SYNTHETIC
+web,GET /api/sensors attempts=1 failures=0 paths=2 client=demo5,normal,web-normal-7,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo0,normal,web-normal-8,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo1,normal,web-normal-8,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo2,normal,web-normal-8,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo3,normal,web-normal-8,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo4,normal,web-normal-8,SYNTHETIC
+web,GET /dashboard attempts=0 failures=0 paths=2 client=demo5,normal,web-normal-8,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo0,normal,web-normal-9,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo1,normal,web-normal-9,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo2,normal,web-normal-9,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo3,normal,web-normal-9,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo4,normal,web-normal-9,SYNTHETIC
+web,GET /api/sensors attempts=0 failures=0 paths=2 client=demo5,normal,web-normal-9,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo0,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo1,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo2,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo3,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo4,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=quote client=demo5,sql_injection,web-sql_injection-0,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo0,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo1,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo2,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo3,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo4,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=comment client=demo5,sql_injection,web-sql_injection-1,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo0,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo1,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo2,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo3,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo4,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=boolean client=demo5,sql_injection,web-sql_injection-2,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo0,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo1,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo2,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo3,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo4,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=keyword client=demo5,sql_injection,web-sql_injection-3,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo0,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo1,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo2,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo3,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo4,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=delimiter client=demo5,sql_injection,web-sql_injection-4,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo0,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo1,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo2,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo3,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo4,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=quote client=demo5,sql_injection,web-sql_injection-5,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo0,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo1,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo2,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo3,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo4,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=comment client=demo5,sql_injection,web-sql_injection-6,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo0,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo1,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo2,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo3,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo4,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=boolean client=demo5,sql_injection,web-sql_injection-7,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo0,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo1,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo2,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo3,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo4,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=keyword client=demo5,sql_injection,web-sql_injection-8,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo0,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo1,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo2,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo3,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo4,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=delimiter client=demo5,sql_injection,web-sql_injection-9,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=10 failures=9 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-0,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=11 failures=10 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-1,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=12 failures=11 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-2,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=13 failures=12 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-3,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=14 failures=13 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-4,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=15 failures=14 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-5,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=16 failures=15 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-6,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=17 failures=16 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-7,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=18 failures=17 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-8,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo0,brute_force,web-brute_force-9,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo1,brute_force,web-brute_force-9,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo2,brute_force,web-brute_force-9,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo3,brute_force,web-brute_force-9,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo4,brute_force,web-brute_force-9,SYNTHETIC
+web,POST / attempts=19 failures=18 paths=1 activity=repeated_login client=demo5,brute_force,web-brute_force-9,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo0,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo1,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo2,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo3,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo4,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=panel client=demo5,honeytoken,web-honeytoken-0,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo0,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo1,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo2,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo3,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo4,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=menu client=demo5,honeytoken,web-honeytoken-1,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo0,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo1,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo2,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo3,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo4,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=direct client=demo5,honeytoken,web-honeytoken-2,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo0,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo1,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo2,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo3,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo4,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=bookmark client=demo5,honeytoken,web-honeytoken-3,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo0,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo1,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo2,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo3,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo4,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /maintenance/archive attempts=0 failures=0 paths=1 view=link client=demo5,honeytoken,web-honeytoken-4,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo0,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo1,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo2,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo3,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo4,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=panel client=demo5,honeytoken,web-honeytoken-5,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo0,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo1,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo2,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo3,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo4,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=menu client=demo5,honeytoken,web-honeytoken-6,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo0,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo1,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo2,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo3,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo4,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=direct client=demo5,honeytoken,web-honeytoken-7,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo0,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo1,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo2,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo3,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo4,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=bookmark client=demo5,honeytoken,web-honeytoken-8,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo0,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo1,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo2,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo3,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo4,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /shutdown attempts=0 failures=0 paths=1 view=link client=demo5,honeytoken,web-honeytoken-9,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-0 attempts=0 failures=0 paths=20 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-0,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-1 attempts=0 failures=0 paths=21 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-1,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-2 attempts=0 failures=0 paths=22 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-2,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-3 attempts=0 failures=0 paths=23 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-3,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-4 attempts=0 failures=0 paths=24 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-4,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-5 attempts=0 failures=0 paths=25 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-5,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-6 attempts=0 failures=0 paths=26 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-6,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-7 attempts=0 failures=0 paths=27 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-7,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-8 attempts=0 failures=0 paths=28 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-8,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo0,rapid_scan,web-rapid_scan-9,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo1,rapid_scan,web-rapid_scan-9,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo2,rapid_scan,web-rapid_scan-9,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo3,rapid_scan,web-rapid_scan-9,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo4,rapid_scan,web-rapid_scan-9,SYNTHETIC
+web,GET /demo-page-9 attempts=0 failures=0 paths=29 activity=rapid_navigation client=demo5,rapid_scan,web-rapid_scan-9,SYNTHETIC
