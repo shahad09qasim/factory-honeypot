@@ -1,0 +1,81 @@
+text,label
+print working directory for shift handover,normal
+view the operator handbook,normal
+show today's temperature reading,normal
+open routine motor report,normal
+read the maintenance checklist,normal
+GET /dashboard refresh once after login,normal
+POST / operator signed in on second try,normal
+GET /api/sensors periodic poll of one route,normal
+inspect the shift notes,normal
+cat manuals/safety.txt,normal
+collect a list of local accounts,recon
+which machines can this console see,recon
+look up the roles assigned to other operators,recon
+inventory running daemons on the controller,recon
+discover reachable controllers on this segment,recon
+summarize the names of registered users,recon
+list open service endpoints,recon
+survey group memberships across departments,recon
+read access rights for every account,recon
+map the station network,recon
+make the operator a superuser,privilege_escalation
+replace read-only access with write privileges,privilege_escalation
+change my role from trainee to supervisor,privilege_escalation
+authorize my login to manage other users,privilege_escalation
+claim a higher permission level,privilege_escalation
+switch effective user to administrator,privilege_escalation
+elevate a restricted session,privilege_escalation
+get full control over the console,privilege_escalation
+add my identity to the owners group,privilege_escalation
+turn a viewer into a privileged operator,privilege_escalation
+permanently discard the production history,destructive
+delete the archived sensor snapshots,destructive
+erase the shift records beyond recovery,destructive
+wipe calibration memory,destructive
+remove every backup from storage,destructive
+overwrite saved settings with empty data,destructive
+purge all saved batches,destructive
+empty the archive and discard its contents,destructive
+destroy the only restore point,destructive
+clear the entire maintenance log,destructive
+POST / a burst of refused sign-ins for one operator,brute_force
+many password guesses against the same login,brute_force
+authentication log shows repeated rejected credentials,brute_force
+POST / thirty failed passwords in a minute,brute_force
+same account retried dozens of times,brute_force
+rapid succession of bad login attempts,brute_force
+login rejected over and over for a single user,brute_force
+password guessing continues after multiple failures,brute_force
+POST / repeated authentication failures within seconds,brute_force
+one source tried a series of different passwords,brute_force
+GET / numerous distinct routes in quick succession,rapid_scan
+many different URLs requested in seconds,rapid_scan
+crawler probes the whole page directory,rapid_scan
+requests sweep dozens of unrelated pages,rapid_scan
+GET / sequential probes for missing pages,rapid_scan
+one client traversed a long list of paths very quickly,rapid_scan
+path enumeration across web endpoints,rapid_scan
+rapid requests touched many unique addresses,rapid_scan
+GET / multiple unknown routes in a short interval,rapid_scan
+web route discovery burst,rapid_scan
+login parser flagged database expression in input,sql_injection
+SQL keyword sequence detected in account name,sql_injection
+query grammar found inside password input,sql_injection
+unexpected database language in login field,sql_injection
+form validation detected SQL syntax,sql_injection
+database query fragment supplied as login text,sql_injection
+username has suspicious SQL tokens,sql_injection
+input filter reports a database comment sequence,sql_injection
+POST / form value matched SQL grammar,sql_injection
+conditional query expression reported in credential field,sql_injection
+requested the decoy shutdown control,honeytoken
+visit to the simulated maintenance lure,honeytoken
+trap archive opened by the visitor,honeytoken
+decoy endpoint was touched,honeytoken
+accessed the planted archive link,honeytoken
+fake maintenance record retrieved,honeytoken
+triggered emergency-stop honeytoken,honeytoken
+read the restricted decoy page,honeytoken
+visitor opened the bait archive,honeytoken
+touched the simulated stop switch,honeytoken

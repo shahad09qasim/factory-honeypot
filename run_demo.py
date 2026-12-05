@@ -2,13 +2,14 @@
 
 from threading import Thread
 
-from werkzeug.serving import WSGIRequestHandler, make_server
+from werkzeug.serving import make_server
 
 import fingerprint
+from local_server import LocalRequestHandler
 from plant_app import HOST, PORT, app
 
 
-class DemoHandler(WSGIRequestHandler):
+class DemoHandler(LocalRequestHandler):
     def log_request(self, code="-", size="-"):
         # نخفي سطور تحديث الحساسات حتى يبقى التقرير واضح.
         if self.path != "/api/sensors":

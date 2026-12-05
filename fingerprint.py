@@ -32,8 +32,14 @@ def summarize(lines):
             profile["agents"].add(row["user_agent"])
         profile["behavior"][label] += 1
         profile["peak"] = max(profile["peak"], risk)
+        signals = row.get("security_signals", {})
+        alert_labels = set(signals)
         if risk >= 0.7:
-            profile["alerts"][label] += 1
+            alert_labels.add(label)
+        profile["alerts"].update(alert_labels)
+        if signals:
+            profile["peak"] = max(profile["peak"], 0.7)
+            profile.setdefault("reasons", {}).update(signals)
         # السجلات القديمة وأوامر الطرفية تبقى ضمن ملخص العنوان فقط.
         visit_id = row.get("visit_id")
         if isinstance(visit_id, str) and visit_id:
@@ -70,6 +76,8 @@ def main():
             print(f"\n{title} ({sum(counts.values())})")
             for label, count in counts.most_common():
                 print(f"  {label.replace('_', ' '):<24} {count}")
+        for label, reason in profile.get("reasons", {}).items():
+            print(f"  {label}: {reason}")
         if profile["visits"]:
             print("\nWeb sessions           Events   Trap hits   Config reads   Uses after read")
             for visit_id, visit in profile["visits"].items():

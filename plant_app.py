@@ -12,14 +12,19 @@ from flask import Flask, jsonify, redirect, render_template_string, request, ses
 from flask import g
 from flask import render_template
 
-from web_analysis import classify_request
+from web_analysis import classify_request, input_signals
 from password_metadata import password_metadata
+from local_server import LocalRequestHandler
 
 HOST, PORT = "127.0.0.1", 5000  # محلي فقط
 LOG_FILE = Path(__file__).with_name("events.jsonl")
 LOG_LOCK = threading.Lock()
 
 app = Flask(__name__)
+# نقرأ آخر تعديل للقالب عند تحديث الصفحة أثناء العرض المحلي.
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+# استمارة الدخول صغيرة. نرفض الجسم الكبير قبل ما نقرأ الحقول.
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 app.secret_key = secrets.token_bytes(32)  # مفتاح محلي جديد لكل تشغيل
 DECOY_USER = "line_monitor"
 DECOY_PASSWORD = secrets.token_hex(12)  # كلمة طُعم للمحاكاة تتغير عند إعادة التشغيل
@@ -28,7 +33,7 @@ DECOY_PASSWORD = secrets.token_hex(12)  # كلمة طُعم للمحاكاة ت�
 SQLI = re.compile(r"('|--|;|/\*|\bor\b\s+\d+\s*=\s*\d+|\bunion\b|\bselect\b|\bdrop\b)", re.I)
 
 
-def record(label, risk, event, username="", password=""):
+def record(label, risk, event, username="", password="", *, status=None):
     """نسجل كل حدث بنفس صيغة honeypot.py حتى تنقرأ من اللوحة لاحقاً."""
     if "visit_id" not in session:
         session["visit_id"] = secrets.token_hex(8)
@@ -47,9 +52,21 @@ def record(label, risk, event, username="", password=""):
     sql_field = ""
     if label == "sql_injection":
         sql_field = "username" if SQLI.search(username) else "password"
+    fields = list(request.args.items(multi=True))
+    # نفحص الجسم الصغير فقط، حتى يبقى حد الذاكرة فعال.
+    if status != 413 and 0 < (request.content_length or 0) <= app.config["MAX_CONTENT_LENGTH"]:
+        fields.extend(request.form.items(multi=True))
+        if request.is_json:
+            payload = request.get_json(silent=True)
+            if isinstance(payload, dict):
+                fields.extend((key, str(value)) for key, value in payload.items())
+    signals = input_signals(request.method, request.path, "user" in session, fields)
     entry["ml_label"], entry["ml_risk"] = classify_request(
-        request.remote_addr, request.method, request.path, label, sql_field
+        request.remote_addr, request.method, request.path, label, sql_field,
+        signals=signals, missing=status == 404
     )
+    if signals:
+        entry["security_signals"] = signals
     with LOG_LOCK:
         with LOG_FILE.open("a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -60,12 +77,12 @@ def record(label, risk, event, username="", password=""):
 def record_other_requests(response):
     # نسجل باقي الطلبات مرة واحدة، ومنها الحساسات والصفحات المفقودة.
     if not getattr(g, "event_recorded", False):
-        record("unclassified", 0.0, "web_request", session.get("user", ""))
+        record("unclassified", 0.0, "web_request", session.get("user", ""), status=response.status_code)
     return response
 
 
 def trigger_honeytoken(name):
-    """أي لمسة على فخ = مهاجم أكيد، لأن المستخدم العادي ما عنده سبب يوصله."""
+    """نسجل فتح الطُعم. الحدث وحده ما يحدد هوية الزائر أو قصده."""
     record("honeytoken", 1.0, "honeytoken_triggered", username=session.get("user", ""))
     print(f"[ALERT] Honeytoken touched: {name} from {request.remote_addr}")
 
@@ -197,4 +214,4 @@ def maintenance_archive():
 if __name__ == "__main__":
     print(f"Demo Plant running ONLY on http://{HOST}:{PORT}")
     print("Demo login: operator / plant123  (never use a real password)")
-    app.run(host=HOST, port=PORT, debug=False)
+    app.run(host=HOST, port=PORT, debug=False, request_handler=LocalRequestHandler)

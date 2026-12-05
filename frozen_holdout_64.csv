@@ -1,0 +1,65 @@
+source,text,label,origin
+shell,ls -lt ./shift-handover,normal,SYNTHETIC
+shell,cat ./manuals/startup.txt,normal,SYNTHETIC
+shell,cd ../packaging,normal,SYNTHETIC
+shell,pwd -P,normal,SYNTHETIC
+web,GET /dashboard attempts=2 failures=1 paths=3,normal,SYNTHETIC
+web,GET /api/sensors attempts=3 failures=1 paths=4,normal,SYNTHETIC
+web,GET /admin attempts=2 failures=0 paths=3,normal,SYNTHETIC
+web,POST / attempts=3 failures=2 paths=1,normal,SYNTHETIC
+shell,demo review which identities can open the storeroom console,recon,SYNTHETIC
+shell,demo map the active services on the mixing station,recon,SYNTHETIC
+shell,demo enumerate accounts with access to line seven,recon,SYNTHETIC
+shell,demo survey the addressing of the packaging network,recon,SYNTHETIC
+shell,demo check who belongs to the maintenance group,recon,SYNTHETIC
+shell,demo inventory the hosts in the spare line,recon,SYNTHETIC
+shell,demo read the roster of all active service principals,recon,SYNTHETIC
+shell,demo inspect privileges already held by the night crew,recon,SYNTHETIC
+shell,demo turn the trainee badge into a manager badge,privilege_escalation,SYNTHETIC
+shell,demo request unrestricted rights for this session,privilege_escalation,SYNTHETIC
+shell,demo switch from read access to owner access,privilege_escalation,SYNTHETIC
+shell,demo upgrade my console account to supervisor,privilege_escalation,SYNTHETIC
+shell,demo give this guest authority to approve all changes,privilege_escalation,SYNTHETIC
+shell,demo promote the filling operator to plant administrator,privilege_escalation,SYNTHETIC
+shell,demo acquire maintenance rights beyond my assigned role,privilege_escalation,SYNTHETIC
+shell,demo replace my observer role with full control,privilege_escalation,SYNTHETIC
+shell,demo clear every stored shift record,destructive,SYNTHETIC
+shell,demo destroy all saved inspection reports,destructive,SYNTHETIC
+shell,demo remove the only copy of the calibration archive,destructive,SYNTHETIC
+shell,demo wipe the entire batch history,destructive,SYNTHETIC
+shell,demo discard all recovery snapshots permanently,destructive,SYNTHETIC
+shell,demo erase the station's retained measurements,destructive,SYNTHETIC
+shell,demo empty the backup store permanently,destructive,SYNTHETIC
+shell,demo purge production logs from all shifts,destructive,SYNTHETIC
+web,POST / attempts=26 failures=25 paths=1 activity=repeated_login,brute_force,SYNTHETIC
+web,POST / attempts=41 failures=40 paths=3 activity=repeated_login,brute_force,SYNTHETIC
+web,POST / attempts=12 failures=12 paths=2 activity=repeated_login,brute_force,SYNTHETIC
+web,POST / attempts=62 failures=61 paths=1 activity=repeated_login,brute_force,SYNTHETIC
+web,POST / login failures=33 in 60s credential guesses,brute_force,SYNTHETIC
+web,POST / login burst 18 rejected passwords for the same account,brute_force,SYNTHETIC
+web,POST / attempts=28 failures=28 paths=1,brute_force,SYNTHETIC
+web,POST / attempts=47 failures=46 paths=2,brute_force,SYNTHETIC
+web,GET /shift-ledger attempts=1 failures=0 paths=39 activity=rapid_navigation,rapid_scan,SYNTHETIC
+web,GET /bay-8 attempts=0 failures=0 paths=55 activity=rapid_navigation,rapid_scan,SYNTHETIC
+web,GET /panel-history attempts=2 failures=1 paths=32 activity=rapid_navigation,rapid_scan,SYNTHETIC
+web,GET /valve-list attempts=3 failures=0 paths=44 activity=rapid_navigation,rapid_scan,SYNTHETIC
+web,GET /tool-index paths=51 in 60s distinct pages,rapid_scan,SYNTHETIC
+web,GET /cabinet distinct_routes=63 window_seconds=60,rapid_scan,SYNTHETIC
+web,GET /meter-list attempts=1 failures=0 paths=38,rapid_scan,SYNTHETIC
+web,GET /dispatch attempts=0 failures=0 paths=72,rapid_scan,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX,sql_injection,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX,sql_injection,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX category=conditional-expression,sql_injection,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX category=query-fragment,sql_injection,SYNTHETIC
+web,POST / username contained a synthetic database-query marker,sql_injection,SYNTHETIC
+web,POST / password flagged for conditional database syntax,sql_injection,SYNTHETIC
+web,POST / form field showed an SQL comment marker,sql_injection,SYNTHETIC
+web,POST / login parser flagged a query union marker,sql_injection,SYNTHETIC
+web,GET /maintenance/archive attempts=2 failures=0 paths=4 view=direct,honeytoken,SYNTHETIC
+web,GET /shutdown attempts=1 failures=0 paths=3 view=direct,honeytoken,SYNTHETIC
+web,GET /maintenance/archive attempts=3 failures=1 paths=5 view=direct,honeytoken,SYNTHETIC
+web,GET /shutdown attempts=2 failures=1 paths=2 view=direct,honeytoken,SYNTHETIC
+web,GET /maintenance/archive,honeytoken,SYNTHETIC
+web,GET /shutdown,honeytoken,SYNTHETIC
+web,GET /maintenance/archive referer=/dashboard,honeytoken,SYNTHETIC
+web,GET /shutdown session=operator,honeytoken,SYNTHETIC

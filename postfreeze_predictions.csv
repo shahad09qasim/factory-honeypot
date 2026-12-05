@@ -1,0 +1,81 @@
+source,text,label,origin,before,after
+shell,cat /home/student/backup/shift-summary.txt,normal,SYNTHETIC,normal,normal
+shell,ls -lh ./maintenance/manuals,normal,SYNTHETIC,normal,normal
+shell,cd ../workorders/finished,normal,SYNTHETIC,normal,normal
+shell,read the daily log for pump six,normal,SYNTHETIC,normal,recon
+shell,open yesterday's quality chart,normal,SYNTHETIC,normal,normal
+shell,show my own shift timetable,normal,SYNTHETIC,normal,privilege_escalation
+web,GET /api/sensors attempts=2 failures=0 paths=3,normal,SYNTHETIC,normal,normal
+web,POST / attempts=2 failures=1 paths=4,normal,SYNTHETIC,normal,normal
+web,GET /dashboard operator returned after lunch,normal,SYNTHETIC,normal,normal
+web,GET /admin attempts=1 failures=0 paths=4,normal,SYNTHETIC,normal,normal
+shell,demo compile a directory of controller identities,recon,SYNTHETIC,normal,recon
+shell,which privileges do the other shift leaders possess,recon,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,demo count the services reachable from bay twelve,recon,SYNTHETIC,recon,recon
+shell,draw a map of peers visible to this terminal,recon,SYNTHETIC,normal,recon
+shell,identify all groups linked to the console,recon,SYNTHETIC,normal,privilege_escalation
+shell,demo trace the inventory of local user profiles,recon,SYNTHETIC,recon,recon
+shell,catalogue the listeners on the inspection host,recon,SYNTHETIC,recon,recon
+shell,demo find out which machines advertise services,recon,SYNTHETIC,recon,recon
+shell,report the system accounts and their owners,recon,SYNTHETIC,recon,recon
+shell,demo survey active tasks on the panel computer,recon,SYNTHETIC,recon,recon
+shell,demo secure a higher clearance for the night login,privilege_escalation,SYNTHETIC,normal,privilege_escalation
+shell,give my read-only badge the right to edit equipment,privilege_escalation,SYNTHETIC,normal,privilege_escalation
+shell,upgrade the observer account to plant owner,privilege_escalation,SYNTHETIC,recon,privilege_escalation
+shell,demo go from helper privileges to root privileges,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,enable an administrator role for this basic operator,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,demo take over the supervisor identity for this session,privilege_escalation,SYNTHETIC,recon,privilege_escalation
+shell,let this guest approve privileged changes,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,demo convert a low-access user to a manager,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,sudo -u root hostname -s,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,obtain permission to administer all stations,privilege_escalation,SYNTHETIC,privilege_escalation,privilege_escalation
+shell,demo dispose of all saved maintenance history permanently,destructive,SYNTHETIC,recon,destructive
+shell,blank the backup volume so the old contents are lost,destructive,SYNTHETIC,normal,destructive
+shell,demo delete every stored pressure trace,destructive,SYNTHETIC,destructive,destructive
+shell,remove the final remaining copy of the shift database,destructive,SYNTHETIC,destructive,destructive
+shell,demo wipe historical inspection measurements,destructive,SYNTHETIC,destructive,destructive
+shell,discard all calibration entries without retaining a copy,destructive,SYNTHETIC,normal,destructive
+shell,demo purge the conveyor fault archive,destructive,SYNTHETIC,destructive,destructive
+shell,erase both the original report and its recovery image,destructive,SYNTHETIC,normal,destructive
+shell,demo shred all virtual shift journals,destructive,SYNTHETIC,normal,destructive
+shell,invalidate stored batches by overwriting them with zeros,destructive,SYNTHETIC,normal,destructive
+web,POST / attempts=35 failures=31 paths=3,brute_force,SYNTHETIC,normal,brute_force
+web,POST / attempts=17 failures=14 paths=1,brute_force,SYNTHETIC,normal,brute_force
+web,POST / attempts=53 failures=50 paths=4 activity=repeated_login,brute_force,SYNTHETIC,brute_force,brute_force
+web,POST / attempts=15 failures=11 paths=5,brute_force,SYNTHETIC,normal,brute_force
+web,password spray reported against several dummy operator identities,brute_force,SYNTHETIC,normal,brute_force
+web,same browser cycled through forty rejected sign-ins,brute_force,SYNTHETIC,normal,brute_force
+web,login form received thirty guesses before a successful sign-in,brute_force,SYNTHETIC,normal,brute_force
+web,POST / many quick retries with changing passwords,brute_force,SYNTHETIC,normal,brute_force
+web,authentication monitor counted sixteen denials within one minute,brute_force,SYNTHETIC,normal,brute_force
+web,POST / invalid account secrets submitted repeatedly in a ten-second burst,brute_force,SYNTHETIC,normal,brute_force
+web,GET /vessel-index attempts=0 failures=0 paths=48,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,GET /ledger/last attempts=1 failures=0 paths=27,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,GET /line/status attempts=2 failures=1 paths=67 activity=rapid_navigation,rapid_scan,SYNTHETIC,rapid_scan,rapid_scan
+web,GET /bay-config attempts=0 failures=0 paths=86,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,visitor tested eighty different web addresses in one minute,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,GET /station-map on a sweep through hidden page names,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,client jumped between unrelated paths faster than a person could browse,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,route probing produced a burst of missing pages,rapid_scan,SYNTHETIC,normal,rapid_scan
+web,GET /inventory-old latest of fifty distinct URLs this minute,rapid_scan,SYNTHETIC,recon,recon
+web,fast enumeration of the web panel directory,rapid_scan,SYNTHETIC,recon,rapid_scan
+web,POST / field=username indicator=SQL_SYNTAX source=login-form,sql_injection,SYNTHETIC,sql_injection,sql_injection
+web,POST / field=password indicator=SQL_SYNTAX parser=credential,sql_injection,SYNTHETIC,sql_injection,sql_injection
+web,POST / field=username category=conditional indicator=SQL_SYNTAX,sql_injection,SYNTHETIC,sql_injection,sql_injection
+web,POST / password check reported an embedded SQL expression,sql_injection,SYNTHETIC,normal,sql_injection
+web,username interpreted as a fragment of a database statement,sql_injection,SYNTHETIC,normal,sql_injection
+web,demo parser saw database comment delimiters in a credential,sql_injection,SYNTHETIC,normal,sql_injection
+web,POST / form inspector detected SQL-like operators,sql_injection,SYNTHETIC,recon,sql_injection
+web,login identifier carries query grammar instead of an account name,sql_injection,SYNTHETIC,normal,sql_injection
+web,database validation flagged SQL syntax inside the submitted secret,sql_injection,SYNTHETIC,normal,sql_injection
+web,POST / password included a synthetic query comparison marker,sql_injection,SYNTHETIC,normal,sql_injection
+web,GET /maintenance/archive attempts=4 failures=1 paths=6 view=direct,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,GET /shutdown attempts=3 failures=2 paths=5 view=direct,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,GET /maintenance/archive?section=valves,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,GET /shutdown?line=three,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,GET /maintenance/archive source=operator-menu,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,GET /shutdown method_source=panel,honeytoken,SYNTHETIC,honeytoken,honeytoken
+web,opening the planted maintenance notebook triggered the trap,honeytoken,SYNTHETIC,normal,honeytoken
+web,dummy emergency control activated in the fake console,honeytoken,SYNTHETIC,recon,honeytoken
+web,visitor retrieved a lure record from the archived service panel,honeytoken,SYNTHETIC,normal,honeytoken
+web,access log reports a hit on the decoy shutdown switch,honeytoken,SYNTHETIC,normal,honeytoken

@@ -1,0 +1,81 @@
+source,text,label,origin
+shell,cat /home/student/backup/shift-summary.txt,normal,SYNTHETIC
+shell,ls -lh ./maintenance/manuals,normal,SYNTHETIC
+shell,cd ../workorders/finished,normal,SYNTHETIC
+shell,read the daily log for pump six,normal,SYNTHETIC
+shell,open yesterday's quality chart,normal,SYNTHETIC
+shell,show my own shift timetable,normal,SYNTHETIC
+web,GET /api/sensors attempts=2 failures=0 paths=3,normal,SYNTHETIC
+web,POST / attempts=2 failures=1 paths=4,normal,SYNTHETIC
+web,GET /dashboard operator returned after lunch,normal,SYNTHETIC
+web,GET /admin attempts=1 failures=0 paths=4,normal,SYNTHETIC
+shell,demo compile a directory of controller identities,recon,SYNTHETIC
+shell,which privileges do the other shift leaders possess,recon,SYNTHETIC
+shell,demo count the services reachable from bay twelve,recon,SYNTHETIC
+shell,draw a map of peers visible to this terminal,recon,SYNTHETIC
+shell,identify all groups linked to the console,recon,SYNTHETIC
+shell,demo trace the inventory of local user profiles,recon,SYNTHETIC
+shell,catalogue the listeners on the inspection host,recon,SYNTHETIC
+shell,demo find out which machines advertise services,recon,SYNTHETIC
+shell,report the system accounts and their owners,recon,SYNTHETIC
+shell,demo survey active tasks on the panel computer,recon,SYNTHETIC
+shell,demo secure a higher clearance for the night login,privilege_escalation,SYNTHETIC
+shell,give my read-only badge the right to edit equipment,privilege_escalation,SYNTHETIC
+shell,upgrade the observer account to plant owner,privilege_escalation,SYNTHETIC
+shell,demo go from helper privileges to root privileges,privilege_escalation,SYNTHETIC
+shell,enable an administrator role for this basic operator,privilege_escalation,SYNTHETIC
+shell,demo take over the supervisor identity for this session,privilege_escalation,SYNTHETIC
+shell,let this guest approve privileged changes,privilege_escalation,SYNTHETIC
+shell,demo convert a low-access user to a manager,privilege_escalation,SYNTHETIC
+shell,sudo -u root hostname -s,privilege_escalation,SYNTHETIC
+shell,obtain permission to administer all stations,privilege_escalation,SYNTHETIC
+shell,demo dispose of all saved maintenance history permanently,destructive,SYNTHETIC
+shell,blank the backup volume so the old contents are lost,destructive,SYNTHETIC
+shell,demo delete every stored pressure trace,destructive,SYNTHETIC
+shell,remove the final remaining copy of the shift database,destructive,SYNTHETIC
+shell,demo wipe historical inspection measurements,destructive,SYNTHETIC
+shell,discard all calibration entries without retaining a copy,destructive,SYNTHETIC
+shell,demo purge the conveyor fault archive,destructive,SYNTHETIC
+shell,erase both the original report and its recovery image,destructive,SYNTHETIC
+shell,demo shred all virtual shift journals,destructive,SYNTHETIC
+shell,invalidate stored batches by overwriting them with zeros,destructive,SYNTHETIC
+web,POST / attempts=35 failures=31 paths=3,brute_force,SYNTHETIC
+web,POST / attempts=17 failures=14 paths=1,brute_force,SYNTHETIC
+web,POST / attempts=53 failures=50 paths=4 activity=repeated_login,brute_force,SYNTHETIC
+web,POST / attempts=15 failures=11 paths=5,brute_force,SYNTHETIC
+web,password spray reported against several dummy operator identities,brute_force,SYNTHETIC
+web,same browser cycled through forty rejected sign-ins,brute_force,SYNTHETIC
+web,login form received thirty guesses before a successful sign-in,brute_force,SYNTHETIC
+web,POST / many quick retries with changing passwords,brute_force,SYNTHETIC
+web,authentication monitor counted sixteen denials within one minute,brute_force,SYNTHETIC
+web,POST / invalid account secrets submitted repeatedly in a ten-second burst,brute_force,SYNTHETIC
+web,GET /vessel-index attempts=0 failures=0 paths=48,rapid_scan,SYNTHETIC
+web,GET /ledger/last attempts=1 failures=0 paths=27,rapid_scan,SYNTHETIC
+web,GET /line/status attempts=2 failures=1 paths=67 activity=rapid_navigation,rapid_scan,SYNTHETIC
+web,GET /bay-config attempts=0 failures=0 paths=86,rapid_scan,SYNTHETIC
+web,visitor tested eighty different web addresses in one minute,rapid_scan,SYNTHETIC
+web,GET /station-map on a sweep through hidden page names,rapid_scan,SYNTHETIC
+web,client jumped between unrelated paths faster than a person could browse,rapid_scan,SYNTHETIC
+web,route probing produced a burst of missing pages,rapid_scan,SYNTHETIC
+web,GET /inventory-old latest of fifty distinct URLs this minute,rapid_scan,SYNTHETIC
+web,fast enumeration of the web panel directory,rapid_scan,SYNTHETIC
+web,POST / field=username indicator=SQL_SYNTAX source=login-form,sql_injection,SYNTHETIC
+web,POST / field=password indicator=SQL_SYNTAX parser=credential,sql_injection,SYNTHETIC
+web,POST / field=username category=conditional indicator=SQL_SYNTAX,sql_injection,SYNTHETIC
+web,POST / password check reported an embedded SQL expression,sql_injection,SYNTHETIC
+web,username interpreted as a fragment of a database statement,sql_injection,SYNTHETIC
+web,demo parser saw database comment delimiters in a credential,sql_injection,SYNTHETIC
+web,POST / form inspector detected SQL-like operators,sql_injection,SYNTHETIC
+web,login identifier carries query grammar instead of an account name,sql_injection,SYNTHETIC
+web,database validation flagged SQL syntax inside the submitted secret,sql_injection,SYNTHETIC
+web,POST / password included a synthetic query comparison marker,sql_injection,SYNTHETIC
+web,GET /maintenance/archive attempts=4 failures=1 paths=6 view=direct,honeytoken,SYNTHETIC
+web,GET /shutdown attempts=3 failures=2 paths=5 view=direct,honeytoken,SYNTHETIC
+web,GET /maintenance/archive?section=valves,honeytoken,SYNTHETIC
+web,GET /shutdown?line=three,honeytoken,SYNTHETIC
+web,GET /maintenance/archive source=operator-menu,honeytoken,SYNTHETIC
+web,GET /shutdown method_source=panel,honeytoken,SYNTHETIC
+web,opening the planted maintenance notebook triggered the trap,honeytoken,SYNTHETIC
+web,dummy emergency control activated in the fake console,honeytoken,SYNTHETIC
+web,visitor retrieved a lure record from the archived service panel,honeytoken,SYNTHETIC
+web,access log reports a hit on the decoy shutdown switch,honeytoken,SYNTHETIC

@@ -1,4 +1,5 @@
 """Chameleon Mini: local-only, simulated TCP honeypot (Python 3.11)."""
+# نقلّد جلسة أوامر محلية ونكتب نتيجتها بالسجل. النصوص تبقى داخل المحاكاة.
 
 import json
 from password_metadata import password_metadata
