@@ -48,6 +48,111 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f5ca
 .view-config .credentials{background:#e7efe9;color:#213830;border:0;border-inline-start:6px solid #5fa58f}.credentials label{font-weight:bold}.credentials [role=status]{color:#295646}
 .view-admin table th{background:#213942}.view-admin table tr:nth-child(even){background:#1a3038}.view-shutdown .panel{border-inline-start:5px solid #e79c78}
 @media(max-width:690px){.instruments{grid-template-columns:1fr}.drive{align-items:stretch;flex-direction:column;gap:12px}.drive>div{grid-template-columns:1fr auto}.sectionhead{gap:8px}}
+
+/* ألوان صفحة الحساسات وتوزيع القراءات على الشاشات الصغيرة. */
+.view-dashboard {
+  --sensor-paper: #edf0e9;
+  --sensor-surface: #fafcf7;
+  --sensor-forest: #122b25;
+  --sensor-border: #cbd6cb;
+  --sensor-muted: #4d6359;
+  color-scheme: light;
+  background: var(--sensor-paper);
+  color: #172b25;
+}
+.view-dashboard header,
+.view-dashboard footer,
+.view-dashboard .linehead {
+  border-color: var(--sensor-border);
+}
+.view-dashboard header strong::before { color: #3e785d; }
+.view-dashboard header small,
+.view-dashboard footer,
+.view-dashboard .linehead small { color: var(--sensor-muted); }
+
+.view-dashboard .thermal {
+  border-color: #244539;
+  background: var(--sensor-forest);
+  color: #f3f7eb;
+}
+.view-dashboard .thermal code,
+.view-dashboard .thermal small { color: #bfd4c6; }
+.view-dashboard .thermal .chart {
+  height: clamp(110px, 16vw, 175px);
+  background: repeating-linear-gradient(0deg, transparent 0 23px, #35544a 24px 25px);
+}
+
+.view-dashboard .pressure {
+  border-color: var(--sensor-border);
+  background: #e3ece2;
+  color: #203b30;
+}
+.view-dashboard .pressure code,
+.view-dashboard .scale { color: var(--sensor-muted); }
+.view-dashboard .dial {
+  background: conic-gradient(from 240deg, #3e785d 0 var(--sweep),
+    #c4d5c7 var(--sweep) 240deg, transparent 240deg);
+}
+.view-dashboard .dial > div {
+  background: var(--sensor-surface);
+  color: var(--sensor-muted);
+}
+.view-dashboard .dial .readout { color: #235942; }
+
+.view-dashboard .drive {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  margin-block: 16px;
+  padding: 0;
+  border: 0;
+}
+.view-dashboard .drive h2 {
+  align-self: center;
+  margin-inline-end: 6px;
+}
+.view-dashboard .drive > div {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 12px 14px;
+  border: 1px solid var(--sensor-border);
+  border-inline-start: 3px solid #8ca694;
+  border-radius: 8px;
+  background: var(--sensor-surface);
+}
+.view-dashboard .drive code,
+.view-dashboard .drive small { color: var(--sensor-muted); }
+.view-dashboard .drive .readout {
+  color: #254c3a;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.view-dashboard nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid #8ca694;
+  background: var(--sensor-surface);
+  color: #254c3a;
+}
+.view-dashboard nav a:hover { background: #dbe8db; }
+.view-dashboard nav .danger {
+  border-color: #8e2228;
+  background: #a02930;
+  color: #fff5f1;
+}
+.view-dashboard nav .danger:hover { background: #842129; }
+.view-dashboard nav a:focus-visible { outline-color: #37634f; }
+
+@media (max-width: 690px) {
+  .view-dashboard .drive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .view-dashboard .drive h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 460px) {
+  .view-dashboard .drive { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <body class="view-{{ page }}">
 <header><strong>المصانع التجريبية</strong><small>غرفة السيطرة &nbsp; / &nbsp; محاكاة محلية</small></header>
