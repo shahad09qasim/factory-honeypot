@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- القالب يعرض صفحة مختلفة حسب المسار اللي اختاره تطبيق المصنع. -->
+<html lang="ar" dir="rtl" translate="no">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// إذا انفتح القالب من المجلد، نفتح الموقع المحلي حتى يعرض الصفحة بشكل صحيح.
+if (location.protocol === 'file:') location.replace('http://127.0.0.1:5000/');
+</script>
+{% set titles = {'login':'دخول المشغّل','dashboard':'مراقبة خط الإنتاج','admin':'إدارة المصنع','archive':'أرشيف الصيانة','shutdown':'الإيقاف الطارئ','config':'بيانات دخول خط الإنتاج'} %}
+<title>{{ titles[page] }} | المصانع التجريبية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1920;color:#eef5f3;font:17px/1.65 Tahoma,Arial,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:22px clamp(18px,4vw,48px)}
+header,.sectionhead,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{border-bottom:1px solid #37505a}header strong{font-size:21px}header strong:before{content:'▥';color:#63dec4;margin-left:12px}
+small,.unit,footer{color:#adc2c7}.tag,code,.readout{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.tag{letter-spacing:.12em;color:#67ddc4;font-size:13px}h1{font-size:clamp(34px,5vw,62px);line-height:1.2;margin:12px 0 24px}
+h2{font-size:23px;margin:0}main{padding-block:36px}.panel,article{background:#152730;border:1px solid #36505b;border-radius:9px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0 24px}
+.readout{display:block;font-size:35px;color:#82edcf;margin:9px 0;line-height:1.1}.unit{font-size:14px}
+.panel{margin:16px 0}.chart{width:100%;height:125px;display:block;background:repeating-linear-gradient(0deg,transparent 0 30px,#29434c 31px 32px);margin-top:18px}
+a,button{background:#70e1c1;color:#102c29;border:0;border-radius:5px;text-decoration:none;padding:9px 20px;font:inherit;font-weight:bold;cursor:pointer}
+.danger{color:#ffb9ac;background:#412825;border:1px solid #aa6051}
+label,input{display:block;width:100%}input{background:#0e1e26;color:white;border:1px solid #58717a;border-radius:5px;padding:11px;font:inherit;margin:5px 0 16px}
+form{max-width:470px}.alert{color:#ffb9ac}footer{border-top:1px solid #37505a;font-size:14px}
+table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:12px 4px;border-bottom:1px solid #37505a}
+.credentials{max-width:640px;border-top:3px solid #70e1c1}.credentials h2{margin-bottom:20px}
+.credential-row{display:flex;gap:8px;align-items:stretch;margin:6px 0 18px}.credential-row input{min-width:0;margin:0;font:clamp(14px,3vw,20px) Consolas,monospace}
+.credential-row button{background:#233e48;color:#b5f2e0}.credentials a{display:inline-block}
+.credentials [role=status]{min-height:1.6em;margin:8px 0;color:#a6e8d8}
+/* نخلي الحرارة واضحة بالرسم، والضغط بعدّاد، وحركة المحرك بسطر مستقل. */
+body{background:#101a20}main{min-height:70vh}h1{font-size:clamp(32px,4.6vw,54px)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f5ca83;outline-offset:3px}
+.linehead{border-top:1px solid #40515a;padding:14px 0}
+.instruments{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:15px}
+.instruments section{border-radius:14px;padding:clamp(18px,3vw,32px)}
+.thermal{background:#282420;border:1px solid #645041;color:#ffe7d3}
+.thermal code,.thermal small{color:#ebc7aa}.thermal .readout{font-size:clamp(46px,6vw,74px);color:#ffba73}
+.thermal .chart{height:100px;margin:12px 0 5px;background:repeating-linear-gradient(0deg,transparent 0 23px,#504239 24px 25px)}
+.pressure{background:#153034;border:1px solid #36595d}.pressure code{color:#a1d8d3}
+.dial{--sweep:0deg;position:relative;width:168px;aspect-ratio:1;margin:22px auto 0;border-radius:50%;background:conic-gradient(from 240deg,#77e3ce 0 var(--sweep),#36565a var(--sweep) 240deg,transparent 240deg)}
+.dial>div{position:absolute;inset:12px;display:grid;align-content:center;text-align:center;background:#153034;border-radius:50%;color:#bcdbd9}
+.dial .readout{font-size:42px}.scale{max-width:164px;margin:-14px auto 0;position:relative;display:flex;justify-content:space-between;direction:ltr;font:14px Consolas,monospace;color:#bcdbd9}
+.drive{display:flex;gap:24px;align-items:center;border-block:1px solid #49545c;margin:20px 0;padding:18px 0}
+.drive>div{flex:1;border-inline-start:2px solid #7d96ac;padding-inline-start:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px}
+.drive code{grid-column:1/-1;color:#abc6dc;font-size:13px}.drive .readout{color:#d7eafa;margin:0;font-size:30px}.drive small{grid-column:2}
+.view-login main{max-width:540px}.view-login form{background:#192d36;border-top:4px solid #70e1c1}.view-login button{width:100%}
+.view-config .credentials{background:#e7efe9;color:#213830;border:0;border-inline-start:6px solid #5fa58f}.credentials label{font-weight:bold}.credentials [role=status]{color:#295646}
+.view-admin table th{background:#213942}.view-admin table tr:nth-child(even){background:#1a3038}.view-shutdown .panel{border-inline-start:5px solid #e79c78}
+@media(max-width:690px){.instruments{grid-template-columns:1fr}.drive{align-items:stretch;flex-direction:column;gap:12px}.drive>div{grid-template-columns:1fr auto}.sectionhead{gap:8px}}
+</style>
+<body class="view-{{ page }}">
+<header><strong>المصانع التجريبية</strong><small>غرفة السيطرة &nbsp; / &nbsp; محاكاة محلية</small></header>
+<main><h1>{{ titles[page] }}</h1>
+{% if page == 'login' %}
+{% set monitor_login = request.args.get('account') == 'line_monitor' %}
+<form method="post" class="panel"><label>اسم المستخدم<input name="username" dir="ltr" {% if monitor_login %}value="line_monitor" readonly autocomplete="off"{% else %}autocomplete="username" required{% endif %}></label>
+<label>كلمة المرور<input name="password" type="password" dir="ltr" {% if monitor_login %}autocomplete="off" placeholder="الصقي كلمة المرور من صفحة بيانات الخط" autofocus{% else %}autocomplete="current-password"{% endif %} required></label>
+{% if error %}<p class="alert" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة.</p>{% endif %}
+<button>تسجيل الدخول</button></form>
+{% elif page == 'config' %}
+<section class="panel credentials"><h2>حساب مراقبة الخط</h2>
+{% for field,label,value in [('account','اسم المستخدم',username),('passcode','كلمة المرور',password)] %}
+<label for="{{ field }}">{{ label }}</label><div class="credential-row">
+<input id="{{ field }}" dir="ltr" value="{{ value }}" readonly spellcheck="false">
+<button type="button" data-field="{{ field }}" aria-label="نسخ {{ label }}">نسخ</button></div>
+{% endfor %}
+<a href="{{ url_for('login', account=username) }}" target="_blank" rel="noopener">دخول بحساب مراقبة الخط</a>
+<p role="status" id="copy-status"></p></section>
+<script>
+for (const button of document.querySelectorAll('[data-field]')) {
+  button.addEventListener('click', async () => {
+    const field = document.getElementById(button.dataset.field);
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = 'تم نسخ ' + field.labels[0].textContent;
+    } catch {
+      field.focus();
+      field.select();
+      status.textContent = 'تم تحديد النص. اضغطي Ctrl+C لنسخه.';
+    }
+  });
+}
+</script>
+{% elif page == 'dashboard' %}
+<div class="sectionhead linehead"><h2>خط الإنتاج 1</h2><small id="status" role="status">بانتظار أول قراءة</small></div>
+<div class="instruments">
+<section class="thermal"><div class="sectionhead"><h2>درجة الحرارة</h2><code>TT-101</code></div>
+<strong id="temperature" class="readout">—</strong> درجة مئوية
+<canvas id="trend" class="chart" role="img" aria-label="منحنى آخر ثلاثين قراءة حرارة، من 70 إلى 85 درجة مئوية"></canvas>
+<small>آخر 30 قراءة · المدى من 70 إلى 85 درجة مئوية</small></section>
+<section class="pressure"><div class="sectionhead"><h2>ضغط الخط</h2><code>PT-102</code></div>
+<div class="dial"><div><strong id="pressure" class="readout">—</strong>بار</div></div>
+<div class="scale"><span>4 bar</span><span>6 bar</span></div></section>
+</div>
+<section class="drive"><h2>المحرّك</h2>
+{% for key,name,unit,tag in [('motor_rpm','سرعة الدوران','دورة / دقيقة','MT-103'),('vibration','الاهتزاز','ملم / ثانية','VT-104')] %}
+<div><code>{{ tag }}</code><b>{{ name }}</b><strong class="readout" id="{{ key }}">—</strong><small>{{ unit }}</small></div>
+{% endfor %}</section>
+<nav><a href="/admin">إدارة المصنع</a><a class="danger" href="/shutdown">إيقاف طارئ</a></nav>
+<script>
+const historyValues = [];
+async function refresh(){
+  const status = document.getElementById('status');
+  try {
+    const reply = await fetch('/api/sensors', {cache:'no-store'});
+    if (!reply.ok) throw Error();
+    const data = await reply.json();
+    for (const key of ['temperature','pressure','motor_rpm','vibration']){
+      document.getElementById(key).textContent = data[key];
+    }
+    // نحرك مؤشر الضغط حسب قراءة الخط الحالية.
+    document.querySelector('.dial').style.setProperty('--sweep', Math.max(0, Math.min(1, (data.pressure-4)/2))*240+'deg');
+    historyValues.push(data.temperature);
+    if(historyValues.length > 30) historyValues.shift();
+    const canvas = document.getElementById('trend');
+    canvas.width = canvas.clientWidth * devicePixelRatio;
+    canvas.height = canvas.clientHeight * devicePixelRatio;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(devicePixelRatio,devicePixelRatio);
+    ctx.strokeStyle = ctx.fillStyle = '#ffba73';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    historyValues.forEach((v,i) => {
+      const x = 4 + i*(canvas.clientWidth-8)/29;
+      const y = 4 + (85-v)*(canvas.clientHeight-8)/15;
+      if(i===0){ctx.moveTo(x,y);ctx.fillRect(x-2,y-2,4,4);}else{ctx.lineTo(x,y);}
+    });
+    ctx.stroke();
+    status.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-IQ');
+  } catch { status.textContent = 'انقطع تحديث القراءات'; }
+  setTimeout(refresh,2000);
+}
+refresh();
+</script>
+{% elif page == 'admin' %}
+<section class="panel"><h2>سجل خطوط الإنتاج</h2><table><thead><tr><th>الخط</th><th>وحدة التشغيل</th><th>الحالة في المحاكاة</th></tr></thead><tbody>
+{% for n,unit,state in [(1,'المعالجة','قيد المراقبة'),(2,'التعبئة','جاهز'),(3,'التغليف','احتياط')] %}
+<tr><td>خط الإنتاج {{ n }}</td><td>{{ unit }}</td><td>{{ state }}</td></tr>{% endfor %}
+</tbody></table></section>
+<a href="/dashboard">العودة لغرفة السيطرة</a>
+{% elif page == 'archive' %}
+<section class="panel"><h2>سجل الصيانة المؤرشف</h2><p>خط الإنتاج 1 · فحص محرّك السير · مكتمل</p></section>
+<a href="/dashboard">العودة لغرفة السيطرة</a>
+{% else %}
+<section class="panel"><h2>تم استلام طلب الإيقاف التجريبي</h2><p>سجّلت لوحة المحاكاة الطلب لخط الإنتاج 1.</p></section><a href="/dashboard">العودة لغرفة السيطرة</a>
+{% endif %}
+</main><footer><span>نظام مراقبة المصانع</span><span>بيانات ومعدات افتراضية</span></footer></body></html>
