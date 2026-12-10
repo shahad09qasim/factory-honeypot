@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نتائج الرصد</title>
+  <style>
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #101a20; color: #eef5f3; font: 17px/1.65 Tahoma, Arial, sans-serif; }
+main { max-width: 1120px; margin: auto; padding: 30px clamp(16px, 4vw, 48px); }
+h1 { margin: 0 0 18px; }
+h2 { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; }
+nav a { padding: 8px 16px; border-radius: 7px; background: #87ead4; color: #102c29; text-decoration: none; font-weight: bold; }
+nav a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #f5ca83; outline-offset: 3px; }
+.panel { background: #152730; border: 1px solid #36505b; border-radius: 12px; padding: 18px; }
+section.panel { margin-block: 16px; }
+.readout { color: #87ead4; font: bold 27px Consolas, monospace; direction: ltr; text-align: right; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding-block: 9px; text-align: start; border-bottom: 1px solid #36505b; }
+dt, small { color: #adc2c7; }
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.report-summary dd { margin-inline-start: 0; }
+.report-actions { justify-content: flex-start; margin-bottom: 20px; }
+.view-report th, .view-report td { padding-inline: 10px; overflow-wrap: anywhere; }
+.report-profile > h2 { overflow-wrap: anywhere; }
+.report-profile h3 { margin: 16px 0 6px; }
+.report-profile dl { margin-block: 10px 18px; }
+.report-profile dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+.report-profile ul { margin-block: 0; padding-inline-start: 22px; overflow-wrap: anywhere; }
+.report-table-scroll { overflow-x: auto; }
+.report-table-scroll table { min-width: 36rem; }
+  </style>
+</head>
+<body class="view-report">
+<main>
+<h1>نتائج الرصد</h1>
+<nav class="report-actions" aria-label="التنقّل">
+  <a href="{{ url_for('detection_report') }}">تحديث النتائج</a>
+</nav>
+<dl class="report-summary">
+  <div class="panel"><dt>الأحداث المسجّلة</dt><dd class="readout">{{ total_events }}</dd></div>
+  <div class="panel"><dt>التنبيهات حسب الفئة</dt><dd class="readout">{{ alerts | sum(attribute=1) }}</dd></div>
+  <div class="panel"><dt>أعلى درجة خطورة</dt><dd class="readout">{{ '%.2f' | format(peak) }} / 1.00</dd></div>
+</dl>
+<section class="panel" aria-labelledby="alerts-heading">
+  <h2 id="alerts-heading">أنواع التنبيهات</h2>
+  {% if alerts %}
+  <table>
+    <thead><tr><th scope="col">النوع</th><th scope="col">العدد</th></tr></thead>
+    <tbody>
+      {% for label, count in alerts %}
+      <tr><th scope="row"><bdi>{{ label | replace('_', ' ') }}</bdi></th><td>{{ count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>ماكو تنبيهات مسجّلة حالياً.</p>
+  {% endif %}
+  {% if skipped %}<small>سطور تعذّرت قراءتها: {{ skipped }}</small>{% endif %}
+</section>
+{% for ip, profile in profiles.items() %}
+<section class="panel report-profile">
+  <h2>عنوان الـIP <bdi>{{ ip }}</bdi></h2>
+  <dl>
+    <dt>أعلى درجة خطورة</dt>
+    <dd><bdi>{{ '%.2f' | format(profile.peak) }} / 1.00</bdi>
+      · {% if profile.peak >= 0.7 %}عالية{% elif profile.peak >= 0.3 %}متوسطة{% else %}منخفضة{% endif %}
+    </dd>
+    <dt>معرّف المتصفح (User-Agent)</dt>
+    <dd>
+      {% if profile.agents %}
+      <ul>{% for agent in profile.agents | sort %}<li><bdi>{{ agent }}</bdi></li>{% endfor %}</ul>
+      {% else %}غير مسجّل{% endif %}
+    </dd>
+  </dl>
+  {% for heading, counts in [('النشاط', profile.behavior), ('التنبيهات', profile.alerts)] %}
+  <h3>{{ heading }} ({{ counts.values() | sum }})</h3>
+  {% if counts %}
+  <ul>
+    {% for label, count in counts.most_common() %}
+    <li><bdi>{{ label | replace('_', ' ') }}</bdi> · {{ count }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+  {% if profile.get('reasons') %}
+  <h3>أسباب التنبيهات</h3>
+  <ul>
+    {% for label, reason in profile.reasons.items() %}
+    <li><bdi>{{ label | replace('_', ' ') }}</bdi> · <bdi>{{ reason }}</bdi></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if profile.visits %}
+  <h3>جلسات الويب</h3>
+  <div class="report-table-scroll" role="region" aria-label="جلسات الويب حسب عنوان الـIP" tabindex="0">
+    <table>
+      <thead><tr>
+        <th scope="col">معرّف الجلسة</th><th scope="col">الأحداث</th>
+        <th scope="col">تفعيل الطُعم</th><th scope="col">قراءة بيانات الطُعم</th>
+        <th scope="col">استخدام الطُعم بعد القراءة</th>
+      </tr></thead>
+      <tbody>
+        {% for visit_id, visit in profile.visits.items() %}
+        <tr>
+          <th scope="row"><bdi>{{ visit_id }}</bdi></th><td>{{ visit.events }}</td>
+          <td>{{ visit.traps }}</td><td>{{ visit.config_reads }}</td><td>{{ visit.uses_after_read }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

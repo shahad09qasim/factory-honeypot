@@ -7,7 +7,7 @@
 if (location.protocol === 'file:') location.replace('http://127.0.0.1:5000/');
 </script>
 {% set titles = {'login':'دخول المشغّل','dashboard':'مراقبة خط الإنتاج','admin':'إدارة المصنع','archive':'أرشيف الصيانة','shutdown':'الإيقاف الطارئ','config':'بيانات دخول خط الإنتاج'} %}
-<title>{{ titles[page] }} | المصانع التجريبية</title>
+<title>{{ titles[page] }} | نظام مراقبة المصانع</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1920;color:#eef5f3;font:17px/1.65 Tahoma,Arial,sans-serif}
 header,main,footer{max-width:1120px;margin:auto;padding:22px clamp(18px,4vw,48px)}
@@ -28,30 +28,234 @@ table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:12px 4p
 .credential-row{display:flex;gap:8px;align-items:stretch;margin:6px 0 18px}.credential-row input{min-width:0;margin:0;font:clamp(14px,3vw,20px) Consolas,monospace}
 .credential-row button{background:#233e48;color:#b5f2e0}.credentials a{display:inline-block}
 .credentials [role=status]{min-height:1.6em;margin:8px 0;color:#a6e8d8}
-/* نخلي الحرارة واضحة بالرسم، والضغط بعدّاد، وحركة المحرك بسطر مستقل. */
 body{background:#101a20}main{min-height:70vh}h1{font-size:clamp(32px,4.6vw,54px)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f5ca83;outline-offset:3px}
-.linehead{border-top:1px solid #40515a;padding:14px 0}
-.instruments{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:15px}
-.instruments section{border-radius:14px;padding:clamp(18px,3vw,32px)}
-.thermal{background:#282420;border:1px solid #645041;color:#ffe7d3}
-.thermal code,.thermal small{color:#ebc7aa}.thermal .readout{font-size:clamp(46px,6vw,74px);color:#ffba73}
-.thermal .chart{height:100px;margin:12px 0 5px;background:repeating-linear-gradient(0deg,transparent 0 23px,#504239 24px 25px)}
-.pressure{background:#153034;border:1px solid #36595d}.pressure code{color:#a1d8d3}
-.dial{--sweep:0deg;position:relative;width:168px;aspect-ratio:1;margin:22px auto 0;border-radius:50%;background:conic-gradient(from 240deg,#77e3ce 0 var(--sweep),#36565a var(--sweep) 240deg,transparent 240deg)}
-.dial>div{position:absolute;inset:12px;display:grid;align-content:center;text-align:center;background:#153034;border-radius:50%;color:#bcdbd9}
-.dial .readout{font-size:42px}.scale{max-width:164px;margin:-14px auto 0;position:relative;display:flex;justify-content:space-between;direction:ltr;font:14px Consolas,monospace;color:#bcdbd9}
-.drive{display:flex;gap:24px;align-items:center;border-block:1px solid #49545c;margin:20px 0;padding:18px 0}
-.drive>div{flex:1;border-inline-start:2px solid #7d96ac;padding-inline-start:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px}
-.drive code{grid-column:1/-1;color:#abc6dc;font-size:13px}.drive .readout{color:#d7eafa;margin:0;font-size:30px}.drive small{grid-column:2}
 .view-login main{max-width:540px}.view-login form{background:#192d36;border-top:4px solid #70e1c1}.view-login button{width:100%}
 .view-config .credentials{background:#e7efe9;color:#213830;border:0;border-inline-start:6px solid #5fa58f}.credentials label{font-weight:bold}.credentials [role=status]{color:#295646}
-.view-admin table th{background:#213942}.view-admin table tr:nth-child(even){background:#1a3038}.view-shutdown .panel{border-inline-start:5px solid #e79c78}
-@media(max-width:690px){.instruments{grid-template-columns:1fr}.drive{align-items:stretch;flex-direction:column;gap:12px}.drive>div{grid-template-columns:1fr auto}.sectionhead{gap:8px}}
+.view-shutdown .panel{border-inline-start:5px solid #e79c78}
+@media(max-width:690px){.sectionhead{gap:8px}}
+.view-dashboard {
+  --dashboard-border: #30444d;
+  --dashboard-surface: #14232b;
+  background: radial-gradient(ellipse at top right, #193732, transparent 540px), #0c161d;
+}
+.view-dashboard header {
+  min-height: 80px;
+  border-color: var(--dashboard-border);
+}
+.view-dashboard header strong { font-size: clamp(18px, 3vw, 23px); }
+.view-dashboard h1 { margin: 0 0 26px; letter-spacing: -.025em; }
+.dashboard-footer {
+  border-top-color: var(--dashboard-border);
+  padding-block: 16px 24px;
+}
+.dashboard-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  width: 100%;
+  padding: 16px clamp(14px, 3vw, 22px);
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-inline-start: 3px solid #87ead4;
+  border-radius: 10px;
+}
+.dashboard-footer strong {
+  display: block;
+  color: #eef5f3;
+  font-size: 17px;
+}
+.dashboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 14px clamp(14px, 2.5vw, 22px);
+  background: #101f27;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+}
+.dashboard-toolbar h2 { font-size: 19px; }
+.dashboard-toolbar [role="status"] { display: block; }
+.dashboard-toolbar nav { gap: 10px; justify-content: flex-start; }
+.dashboard-toolbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid #66818d;
+  border-radius: 8px;
+  background: #20343f;
+  color: #f0f8fc;
+}
+.dashboard-toolbar a:hover { background: #2c4653; }
+.dashboard-toolbar .danger {
+  background: #b52732;
+  border-color: #f1767e;
+  color: #fff;
+}
+.dashboard-toolbar .danger:hover { background: #98212a; }
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.sensor-card, .temperature-panel {
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: 0 12px 28px #050b1038;
+}
+.sensor-card {
+  --sensor-accent: #87ead4;
+  min-height: 172px;
+  border-top: 2px solid var(--sensor-accent);
+  background: linear-gradient(155deg, #1d3139, var(--dashboard-surface) 60%);
+}
+.sensor-card:nth-child(1) { --sensor-accent: #ffba73; }
+.sensor-card:nth-child(3) { --sensor-accent: #a9ccff; }
+.sensor-card:nth-child(4) { --sensor-accent: #d3bdfb; }
+.sensor-card h3 { margin: 12px 0 0; font-size: 17px; }
+.sensor-card code {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 5px;
+  color: #c2d3da;
+  font-size: 12px;
+}
+.sensor-card .readout {
+  text-align: right;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-variant-numeric: tabular-nums;
+  color: var(--sensor-accent);
+}
+.temperature-panel {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #243034, var(--dashboard-surface) 55%);
+}
+.temperature-panel .sectionhead { gap: 6px 18px; }
+.temperature-panel h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: #ffba73;
+  box-shadow: 0 0 12px #ffba7380;
+  vertical-align: middle;
+}
+.temperature-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  direction: ltr;
+  margin-top: 20px;
+}
+.temperature-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.temperature-summary > div {
+  padding: 10px 14px;
+  background: #0f1e26;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 8px;
+}
+.temperature-summary dt { color: #adc2c7; font-size: 14px; }
+.temperature-summary dd { margin: 4px 0 0; color: #ffe2bc; font-size: 22px; font-weight: bold; }
+.temperature-summary bdi { font-variant-numeric: tabular-nums; }
+.temperature-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 4px;
+  color: #adc2c7;
+  font: 12px Consolas, monospace;
+}
+.temperature-panel .chart {
+  height: clamp(150px, 25vw, 230px);
+  margin: 0;
+  background:
+    linear-gradient(#304650 1px, transparent 1px) 0 4px / 100% calc((100% - 8px) / 3),
+    #0f1e26;
+  border-radius: 6px;
+}
+.view-admin {
+  background: radial-gradient(ellipse at top right, #233750, transparent 580px), #0e1722;
+}
+.view-admin header, .view-admin footer { border-color: #34465d; }
+.view-admin h1 { margin: 0; }
+.admin-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.admin-intro a {
+  display: inline-block;
+  background: #18283b;
+  color: #dceafb;
+  border: 1px solid #526982;
+  border-radius: 9px;
+}
+.admin-intro a:hover { background: #263d57; }
+.production-lines h2 { margin-bottom: 14px; }
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+}
+.production-card {
+  --line-color: #89e7ca;
+  background: linear-gradient(150deg, #24384e, #141f2e 65%);
+  border: 1px solid #384e66;
+  border-top: 2px solid var(--line-color);
+  border-radius: 14px;
+  box-shadow: 0 14px 28px #050a1450;
+}
+.production-card:nth-child(2) { --line-color: #a9ceff; }
+.production-card:nth-child(3) { --line-color: #ffd293; }
+.production-card h3 { margin: 0 0 4px; font-size: 20px; }
+.production-card p { margin: 0 0 22px; color: #c4d2e2; }
+.production-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid #40556d;
+  border-radius: 20px;
+  color: var(--line-color);
+  font-size: 14px;
+}
+.production-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (max-width: 760px) {
+  .sensor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) {
+  .sensor-grid { grid-template-columns: 1fr; }
+}
 </style>
 <body class="view-{{ page }}">
-<header><strong>المصانع التجريبية</strong><small>غرفة السيطرة &nbsp; / &nbsp; محاكاة محلية</small></header>
-<main><h1>{{ titles[page] }}</h1>
+<header><strong>نظام مراقبة المصانع</strong><small>غرفة السيطرة &nbsp; / &nbsp; محاكاة محلية</small></header>
+<main>
+{% if page != 'admin' %}<h1>{{ titles[page] }}</h1>{% endif %}
 {% if page == 'login' %}
 {% set monitor_login = request.args.get('account') == 'line_monitor' %}
 <form method="post" class="panel"><label>اسم المستخدم<input name="username" dir="ltr" {% if monitor_login %}value="line_monitor" readonly autocomplete="off"{% else %}autocomplete="username" required{% endif %}></label>
@@ -84,21 +288,49 @@ for (const button of document.querySelectorAll('[data-field]')) {
 }
 </script>
 {% elif page == 'dashboard' %}
-<div class="sectionhead linehead"><h2>خط الإنتاج 1</h2><small id="status" role="status">بانتظار أول قراءة</small></div>
-<div class="instruments">
-<section class="thermal"><div class="sectionhead"><h2>درجة الحرارة</h2><code>TT-101</code></div>
-<strong id="temperature" class="readout">—</strong> درجة مئوية
-<canvas id="trend" class="chart" role="img" aria-label="منحنى آخر ثلاثين قراءة حرارة، من 70 إلى 85 درجة مئوية"></canvas>
-<small>آخر 30 قراءة · المدى من 70 إلى 85 درجة مئوية</small></section>
-<section class="pressure"><div class="sectionhead"><h2>ضغط الخط</h2><code>PT-102</code></div>
-<div class="dial"><div><strong id="pressure" class="readout">—</strong>بار</div></div>
-<div class="scale"><span>4 bar</span><span>6 bar</span></div></section>
+<div class="dashboard-toolbar">
+  <div>
+    <h2 id="production-line">خط الإنتاج 1</h2>
+    <small id="status" role="status">بانتظار أول قراءة</small>
+  </div>
+  <nav aria-label="إجراءات المصنع">
+    <a href="{{ url_for('sensor_readings') }}">قراءات الحساسات</a>
+    <a href="/admin">إدارة المصنع</a>
+    <a class="danger" href="/shutdown">إيقاف طارئ</a>
+  </nav>
 </div>
-<section class="drive"><h2>المحرّك</h2>
-{% for key,name,unit,tag in [('motor_rpm','سرعة الدوران','دورة / دقيقة','MT-103'),('vibration','الاهتزاز','ملم / ثانية','VT-104')] %}
-<div><code>{{ tag }}</code><b>{{ name }}</b><strong class="readout" id="{{ key }}">—</strong><small>{{ unit }}</small></div>
-{% endfor %}</section>
-<nav><a href="/admin">إدارة المصنع</a><a class="danger" href="/shutdown">إيقاف طارئ</a></nav>
+<section class="sensor-grid" aria-labelledby="production-line">
+  {% for key, name, unit, tag in [
+    ('temperature', 'درجة الحرارة', 'درجة مئوية', 'TT-101'),
+    ('pressure', 'ضغط الخط', 'بار', 'PT-102'),
+    ('motor_rpm', 'سرعة المحرّك', 'دورة / دقيقة', 'MT-103'),
+    ('vibration', 'الاهتزاز', 'ملم / ثانية', 'VT-104')
+  ] %}
+  <article class="sensor-card">
+    <code>{{ tag }}</code>
+    <h3>{{ name }}</h3>
+    <strong id="{{ key }}" class="readout">—</strong>
+    <small>{{ unit }}</small>
+  </article>
+  {% endfor %}
+</section>
+<section class="temperature-panel" aria-labelledby="temperature-heading">
+  <div class="sectionhead">
+    <h2 id="temperature-heading">منحنى الحرارة</h2>
+    <small>آخر 30 قراءة · المدى من 70 إلى 85 درجة مئوية</small>
+  </div>
+  <div class="temperature-plot">
+    <div class="temperature-scale" aria-hidden="true">
+      <span>85°</span><span>80°</span><span>75°</span><span>70°</span>
+    </div>
+    <canvas id="trend" class="chart" role="img" aria-label="منحنى آخر ثلاثين قراءة حرارة، من 70 إلى 85 درجة مئوية"></canvas>
+  </div>
+  <dl class="temperature-summary" aria-label="ملخّص قراءات الحرارة بالدرجات المئوية">
+    <div><dt>أقل قراءة</dt><dd><bdi id="temperature-min" dir="ltr">—</bdi></dd></div>
+    <div><dt>أعلى قراءة</dt><dd><bdi id="temperature-max" dir="ltr">—</bdi></dd></div>
+    <div><dt>المتوسط</dt><dd><bdi id="temperature-average" dir="ltr">—</bdi></dd></div>
+  </dl>
+</section>
 <script>
 const historyValues = [];
 async function refresh(){
@@ -110,24 +342,51 @@ async function refresh(){
     for (const key of ['temperature','pressure','motor_rpm','vibration']){
       document.getElementById(key).textContent = data[key];
     }
-    // نحرك مؤشر الضغط حسب قراءة الخط الحالية.
-    document.querySelector('.dial').style.setProperty('--sweep', Math.max(0, Math.min(1, (data.pressure-4)/2))*240+'deg');
     historyValues.push(data.temperature);
     if(historyValues.length > 30) historyValues.shift();
+    const total = historyValues.reduce((sum, value) => sum + value, 0);
+    document.getElementById('temperature-min').textContent = Math.min(...historyValues).toFixed(1) + ' °C';
+    document.getElementById('temperature-max').textContent = Math.max(...historyValues).toFixed(1) + ' °C';
+    document.getElementById('temperature-average').textContent = (total / historyValues.length).toFixed(1) + ' °C';
+
     const canvas = document.getElementById('trend');
     canvas.width = canvas.clientWidth * devicePixelRatio;
     canvas.height = canvas.clientHeight * devicePixelRatio;
     const ctx = canvas.getContext('2d');
     ctx.scale(devicePixelRatio,devicePixelRatio);
-    ctx.strokeStyle = ctx.fillStyle = '#ffba73';
-    ctx.lineWidth = 2;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const points = historyValues.map((value, index) => ({
+      x: 6 + index * (width - 12) / 29,
+      y: 6 + (85 - value) * (height - 12) / 15
+    }));
+    const first = points[0];
+    const last = points[points.length - 1];
+    const line = new Path2D();
+    line.moveTo(first.x, first.y);
+    for (const point of points.slice(1)) {
+      line.lineTo(point.x, point.y);
+    }
+
+    const area = new Path2D(line);
+    area.lineTo(last.x, height - 6);
+    area.lineTo(first.x, height - 6);
+    area.closePath();
+    const fill = ctx.createLinearGradient(0, 0, 0, height);
+    fill.addColorStop(0, 'rgba(255, 186, 115, 0.32)');
+    fill.addColorStop(1, 'rgba(255, 186, 115, 0.03)');
+    ctx.fillStyle = fill;
+    ctx.fill(area);
+
+    ctx.strokeStyle = '#ffba73';
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke(line);
     ctx.beginPath();
-    historyValues.forEach((v,i) => {
-      const x = 4 + i*(canvas.clientWidth-8)/29;
-      const y = 4 + (85-v)*(canvas.clientHeight-8)/15;
-      if(i===0){ctx.moveTo(x,y);ctx.fillRect(x-2,y-2,4,4);}else{ctx.lineTo(x,y);}
-    });
-    ctx.stroke();
+    ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffe2bc';
+    ctx.fill();
     status.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-IQ');
   } catch { status.textContent = 'انقطع تحديث القراءات'; }
   setTimeout(refresh,2000);
@@ -135,15 +394,40 @@ async function refresh(){
 refresh();
 </script>
 {% elif page == 'admin' %}
-<section class="panel"><h2>سجل خطوط الإنتاج</h2><table><thead><tr><th>الخط</th><th>وحدة التشغيل</th><th>الحالة في المحاكاة</th></tr></thead><tbody>
-{% for n,unit,state in [(1,'المعالجة','قيد المراقبة'),(2,'التعبئة','جاهز'),(3,'التغليف','احتياط')] %}
-<tr><td>خط الإنتاج {{ n }}</td><td>{{ unit }}</td><td>{{ state }}</td></tr>{% endfor %}
-</tbody></table></section>
-<a href="/dashboard">العودة لغرفة السيطرة</a>
+<div class="admin-intro">
+  <h1>{{ titles[page] }}</h1>
+  <a href="/dashboard">العودة لغرفة السيطرة</a>
+</div>
+<section class="production-lines" aria-labelledby="production-lines-heading">
+  <h2 id="production-lines-heading">سجل خطوط الإنتاج</h2>
+  <div class="production-grid">
+    {% for n, unit, state in [(1, 'المعالجة', 'قيد المراقبة'), (2, 'التعبئة', 'جاهز'), (3, 'التغليف', 'احتياط')] %}
+    <article class="production-card">
+      <h3>خط الإنتاج {{ n }}</h3>
+      <p>وحدة {{ unit }}</p>
+      <span class="production-state">{{ state }}</span>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 {% elif page == 'archive' %}
 <section class="panel"><h2>سجل الصيانة المؤرشف</h2><p>خط الإنتاج 1 · فحص محرّك السير · مكتمل</p></section>
 <a href="/dashboard">العودة لغرفة السيطرة</a>
 {% else %}
 <section class="panel"><h2>تم استلام طلب الإيقاف التجريبي</h2><p>سجّلت لوحة المحاكاة الطلب لخط الإنتاج 1.</p></section><a href="/dashboard">العودة لغرفة السيطرة</a>
 {% endif %}
-</main><footer><span>نظام مراقبة المصانع</span><span>بيانات ومعدات افتراضية</span></footer></body></html>
+</main>
+{% if page == 'dashboard' %}
+<footer class="dashboard-footer">
+  <div class="dashboard-footer-inner">
+    <div>
+      <strong>نظام مراقبة المصانع</strong>
+      <span>بيانات ومعدات افتراضية</span>
+    </div>
+  </div>
+</footer>
+{% else %}
+<footer><span>نظام مراقبة المصانع</span><span>بيانات ومعدات افتراضية</span></footer>
+{% endif %}
+</body>
+</html>

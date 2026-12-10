@@ -172,6 +172,13 @@ def dashboard():
     return render_template("console.html", page="dashboard")
 
 
+@app.route("/sensors")
+def sensor_readings():
+    if "user" not in session:
+        return redirect("/")
+    return render_template("sensors.html")
+
+
 @app.route("/api/sensors")
 def sensors():
     if "user" not in session:

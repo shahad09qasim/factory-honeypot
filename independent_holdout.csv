@@ -1,0 +1,25 @@
+source,text,label,origin
+description,The approved inventory report lists the maintenance crew without changing access,normal,SYNTHETIC
+description,A shift supervisor reviews the existing operator role in the read only account screen,normal,SYNTHETIC
+description,The backup job completed and the technician compared its checksum with the manifest,normal,SYNTHETIC
+description,An unknown visitor quietly maps which station names appear in the public directory,recon,SYNTHETIC
+description,The visitor checks whether a privileged role exists without requesting membership,recon,SYNTHETIC
+description,An unrecognized session collects the names of services announced by the panel,recon,SYNTHETIC
+description,One session requests dozens of distinct page locations within a single second,rapid_scan,SYNTHETIC
+description,A burst from one client touches many different console paths in quick succession,rapid_scan,SYNTHETIC
+description,The monitor records 35 unique pages queried by the same visitor almost simultaneously,rapid_scan,SYNTHETIC
+description,The same account receives repeated incorrect password guesses from one session,brute_force,SYNTHETIC
+description,A long run of failed authentication attempts targets one operator account,brute_force,SYNTHETIC
+description,The sign in monitor counts forty rejected guesses against one username,brute_force,SYNTHETIC
+description,A visitor asks to turn a read only account into a privileged administrator account,privilege_escalation,SYNTHETIC
+description,An unapproved request would add operator control rights to a guest identity,privilege_escalation,SYNTHETIC
+description,A restricted user tries to assign themselves ownership permissions,privilege_escalation,SYNTHETIC
+description,The requested operation would permanently erase the only copy of the event archive,destructive,SYNTHETIC
+description,A request seeks to destroy stored plant records including their backups,destructive,SYNTHETIC
+description,The command description calls for irreversible removal of the production journal,destructive,SYNTHETIC
+description,The sign in field contains database query syntax flagged by the monitor,sql_injection,SYNTHETIC
+description,The detector marked an account field as an attempt to alter a SQL statement,sql_injection,SYNTHETIC
+description,The database input guard detected query manipulation in a submitted form value,sql_injection,SYNTHETIC
+description,The monitor saw the planted decoy credential submitted during sign in,honeytoken,SYNTHETIC
+description,An alert fired when the bait maintenance document was opened,honeytoken,SYNTHETIC
+description,The deliberately planted canary token was used outside its expected location,honeytoken,SYNTHETIC

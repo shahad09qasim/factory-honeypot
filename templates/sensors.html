@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar-IQ" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قراءات الحساسات | نظام مراقبة المصانع</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f5ed;
+      color: #1d3027;
+      font: 1rem/1.6 Tahoma, Arial, sans-serif;
+    }
+    header {
+      background: #234333;
+      color: #fff;
+    }
+    .header-content, main {
+      max-width: 760px;
+      margin: auto;
+      padding: 20px clamp(16px, 5vw, 36px);
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    header a { color: #fff; text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    main { padding-block: 36px; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.5rem); }
+    #status { color: #425a49; margin: 6px 0 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 14px clamp(8px, 3vw, 20px);
+      border-bottom: 1px solid #d3dfd4;
+      text-align: start;
+    }
+    thead { background: #dce8dc; }
+    tbody tr:nth-child(even) { background: #f7f9f4; }
+    td bdi { font-size: 1.2rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <strong>نظام مراقبة المصانع</strong>
+      <a href="{{ url_for('dashboard') }}">الرجوع للوحة المراقبة</a>
+    </div>
+  </header>
+  <main>
+    <h1 id="readings-heading">قراءات الحساسات</h1>
+    <p id="status" role="status">بانتظار أول قراءة</p>
+    <table aria-labelledby="readings-heading">
+      <thead>
+        <tr><th scope="col">الحساس</th><th scope="col">القراءة</th><th scope="col">الوحدة</th></tr>
+      </thead>
+      <tbody>
+        {% for key, label, unit in [
+          ('temperature', 'درجة الحرارة', 'درجة مئوية'),
+          ('pressure', 'ضغط الخط', 'بار'),
+          ('motor_rpm', 'سرعة المحرّك', 'دورة / دقيقة'),
+          ('vibration', 'الاهتزاز', 'ملم / ثانية')
+        ] %}
+        <tr>
+          <th scope="row">{{ label }}</th>
+          <td><bdi id="{{ key }}" dir="ltr">—</bdi></td>
+          <td>{{ unit }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+  <script>
+    const status = document.getElementById('status');
+    const readings = ['temperature', 'pressure', 'motor_rpm', 'vibration'];
+
+    async function refreshReadings() {
+      try {
+        const response = await fetch({{ url_for('sensors') | tojson }}, { cache: 'no-store' });
+        if (response.status === 401) {
+          location.replace({{ url_for('login') | tojson }});
+          return;
+        }
+        if (!response.ok) throw new Error('Sensor request failed');
+
+        const data = await response.json();
+        for (const key of readings) {
+          document.getElementById(key).textContent = data[key];
+        }
+        status.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-IQ');
+      } catch {
+        status.textContent = 'انقطع تحديث القراءات';
+      }
+      setTimeout(refreshReadings, 2000);
+    }
+
+    refreshReadings();
+  </script>
+</body>
+</html>

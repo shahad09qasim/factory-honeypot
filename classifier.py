@@ -68,10 +68,12 @@ def train(rows, class_weight, *, improve_intent=False):
     return model.fit([row["text"] for row in rows], [row["label"] for row in rows])
 
 
-@lru_cache(maxsize=1)
-def runtime_model():
+@lru_cache(maxsize=2)
+def runtime_model(*, include_normal_candidate=False):
     # نحذف أرقام العينات الوهمية حتى ما يتعلم النموذج من رقم المثال.
     rows = load_rows() + read_cases("intent_training.csv") + read_cases("diverse_training.csv")
+    if include_normal_candidate:
+        rows += read_cases("normal_candidate_training.csv")
     samples = dict.fromkeys(
         (re.sub(r" (?:client=demo|target=sample)\d+$", "", row["text"]), row["label"])
         for row in rows

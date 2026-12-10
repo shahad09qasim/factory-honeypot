@@ -36,6 +36,30 @@ def normal(client, log):
     check(client.get("/dashboard").status_code == 200, "dashboard")
 
 
+def routine_monitoring(client, log):
+    clock = 100
+    with patch.object(web_analysis, "monotonic", side_effect=lambda: clock):
+        check(client.get("/").status_code == 200, "login page")
+        login(client, "operator", "plant123")
+        for path in ("/dashboard", "/admin", "/sensors"):
+            check(client.get(path).status_code == 200, path)
+        for _ in range(3):
+            check(client.get("/dashboard").status_code == 200, "additional dashboard tab")
+        for _ in range(35):
+            for _ in range(4):
+                response = client.get("/api/sensors")
+                check(response.status_code == 200 and response.is_json, "sensor reading")
+                check(set(response.json) == web_analysis.SENSOR_FIELDS, "sensor fields")
+            clock += 2
+
+    writes = log.open.return_value.__enter__.return_value.write.call_args_list
+    check(len(writes) == 148, "one log entry per request")
+    for write in writes:
+        row = json.loads(write.args[0])
+        check(row["ml_label"] == "normal", f"unexpected classification: {row['command']}")
+        check(not row.get("security_signals"), f"unexpected alert: {row['command']}")
+
+
 def wrong(client, log):
     login(client, "guest", "synthetic-test")
     row = latest(log)
@@ -142,7 +166,8 @@ def large_request(client, log):
 
 def main():
     failures = 0
-    for name, test in [("normal login", normal), ("wrong login", wrong), ("SQL injection", sql_indicator),
+    for name, test in [("normal login", normal), ("routine four-tab monitoring", routine_monitoring),
+                       ("wrong login", wrong), ("SQL injection", sql_indicator),
                        ("brute force", repeated_login), ("honeytoken access", trap),
                        ("large request", large_request), ("unauthorized access", access_control),
                        ("command injection indicator", command_input), ("sensor tampering", sensor_override),
